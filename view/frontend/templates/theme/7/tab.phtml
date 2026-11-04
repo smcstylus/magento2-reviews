@@ -1,0 +1,55 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 7 "Mosaic", Reviews tab: a summary made of tiles (average, count per star, verified
+ * buyers, reviews with photos), the review cards laid like stones in a wall ("More reviews") and the form as a floating panel on the
+ * right (a sheet rising from the bottom on phones; Esc and "×" close it). The panel floats beside the list, so the
+ * Form Position setting only changes its place in the page source.
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_tab.phtml');
+$panel = $form('smcr-drawer', ' data-smcr-panel role="region" aria-label="' . $escaper->escapeHtmlAttr(__('Review form')) . '"');
+?>
+<div class="smcr smcr-t7<?= $total ? '' : ' smcr--empty' ?>">
+    <?php if ($showSummary): ?>
+        <div class="smcr-tiles">
+            <div class="smcr-tile smcr-tile--main">
+                <?php if ($total): ?>
+                    <div class="smcr-k"><?= $escaper->escapeHtml($viewModel->average($sum['average'])) ?></div>
+                    <?= /* @noEscape */ $avgStars() ?>
+                    <div class="smcr-lb"><?= $escaper->escapeHtml($viewModel::countLabel($total)) ?></div>
+                <?php else: ?>
+                    <?= /* @noEscape */ $none ?>
+                <?php endif; ?>
+                <?= /* @noEscape */ $write() ?>
+            </div>
+            <?php if ($sum['voted']): ?>
+                <div class="smcr-tile smcr-tile--bars"><?= /* @noEscape */ $bars() ?></div>
+            <?php endif; ?>
+            <?php if ($total && $viewModel->showVerified()): ?>
+                <div class="smcr-tile"><div class="smcr-k"><?= (int)$sum['verified'] ?></div><div class="smcr-lb"><?= $escaper->escapeHtml(__('verified buyers')) ?></div></div>
+            <?php endif; ?>
+            <?php if ($sum['photos'] && $viewModel->photosEnabled()): ?>
+                <div class="smcr-tile smcr-tile--ph">
+                    <div class="smcr-k"><?= (int)$sum['photos'] ?></div>
+                    <div class="smcr-lb"><?= $escaper->escapeHtml(__('reviews with photos')) ?></div>
+                    <div class="smcr-thumbs" aria-hidden="true">
+                        <?php foreach ($viewModel->productPhotos($productId, 4) as $p): ?>
+                            <img src="<?= $escaper->escapeUrl($p['thumb']) ?>" alt="" loading="lazy" decoding="async" width="40" height="40"/>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
+        </div>
+    <?php else: ?>
+        <div class="smcr-top"><?= /* @noEscape */ $write() ?></div>
+    <?php endif; ?>
+    <div class="smcr-layout">
+        <?= /* @noEscape */ $formBelow ? '' : $panel ?>
+        <div class="smcr-wall"><?= /* @noEscape */ $list ?></div>
+        <?= /* @noEscape */ $formBelow ? $panel : '' ?>
+    </div>
+</div>
+<?= /* @noEscape */ $rest ?>
+<?= /* @noEscape */ $init('.smcr-t7') ?>

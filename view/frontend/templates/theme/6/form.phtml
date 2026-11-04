@@ -1,0 +1,25 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 6 "Compact", inline review form: stars, name and title on one row; the text below with
+ * "Add photos" (when on), Submit and Cancel beside it.
+ *
+ * @var \Magento\Review\Block\Form $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_form.phtml');
+?>
+<div class="block review-add smcr-fx smcr-iform">
+    <div class="smcr-ihead"><?= /* @noEscape */ $heading() ?></div>
+    <?php if ($allowed): ?>
+        <?= /* @noEscape */ $formStart ?>
+            <div class="smcr-irow"><?= /* @noEscape */ $rating() . $field('nickname') . $field('title') ?></div>
+            <div class="smcr-irow2">
+                <?= /* @noEscape */ $field('detail', 3) ?>
+                <div class="smcr-iside"><?= /* @noEscape */ $photos . $actions() ?></div>
+            </div>
+            <?= /* @noEscape */ $note ?>
+        <?= /* @noEscape */ $formEnd ?>
+    <?php else: ?>
+        <?= /* @noEscape */ $notLogged ?>
+    <?php endif; ?>
+</div>

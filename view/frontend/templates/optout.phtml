@@ -1,0 +1,31 @@
+<?php
+/**
+ * SMCstylus_Reviews – Unsubscribe page of the review request email: ask, done or invalid link.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$state = (string)$block->getData('state');
+?>
+<div class="smcr-optout" style="max-width: 560px; margin: 40px auto 60px; text-align: center;">
+    <?php if ($state === 'ask'): ?>
+        <p><?= $escaper->escapeHtml(__('After an order we sometimes ask you to review the products you bought. Do you want to stop these emails? Your orders, your account and the newsletter do not change.')) ?></p>
+        <form style="margin-top: 24px;" method="post" action="<?= $escaper->escapeUrl($block->getUrl('smcreviews/optout', ['_nosid' => true])) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <input type="hidden" name="e" value="<?= $escaper->escapeHtmlAttr($block->getData('hash')) ?>"/>
+            <input type="hidden" name="s" value="<?= (int)$block->getData('store') ?>"/>
+            <input type="hidden" name="k" value="<?= $escaper->escapeHtmlAttr($block->getData('signature')) ?>"/>
+            <button type="submit" class="action primary"><span><?= $escaper->escapeHtml(__('Stop review request emails')) ?></span></button>
+        </form>
+    <?php elseif ($state === 'done'): ?>
+        <p role="status"><strong><?= $escaper->escapeHtml(__('Done: you will not get review request emails from us any more.')) ?></strong></p>
+        <p><a href="<?= $escaper->escapeUrl($block->getBaseUrl()) ?>"><?= $escaper->escapeHtml(__('Back to the shop')) ?></a></p>
+    <?php else: ?>
+        <p role="alert"><?= $escaper->escapeHtml(__('This link is not valid. Please use the link from the email exactly as it is.')) ?></p>
+    <?php endif; ?>
+</div>

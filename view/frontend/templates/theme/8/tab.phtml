@@ -1,0 +1,36 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 8 "Dark", Reviews tab on a dark panel: the average in a gold ring, the stars, the count
+ * per star and "Write a review"; the dark form; the list with Magento's numbered pages.
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_tab.phtml');
+?>
+<div class="smcr smcr-t8<?= $total ? '' : ' smcr--empty' ?>">
+    <?php if ($showSummary): ?>
+        <div class="smcr-dsum">
+            <div class="smcr-ring smcr-w<?= (int)$viewModel::step($sum['average'] * 20) ?>">
+                <div><?= $escaper->escapeHtml($total ? $viewModel->average($sum['average']) : '–') ?><small><?= $escaper->escapeHtml(__('of 5')) ?></small></div>
+            </div>
+            <div>
+                <h3 class="smcr-dh"><?= $escaper->escapeHtml(__('What customers think')) ?></h3>
+                <?php if ($total): ?>
+                    <?= /* @noEscape */ $avgStars('big') ?> <span class="smcr-date"><?= $escaper->escapeHtml($viewModel::countLabel($total)) ?></span>
+                    <?= /* @noEscape */ $bars() ?>
+                <?php else: ?>
+                    <?= /* @noEscape */ $none ?>
+                <?php endif; ?>
+            </div>
+            <div><?= /* @noEscape */ $write() ?></div>
+        </div>
+    <?php else: ?>
+        <div class="smcr-top"><?= /* @noEscape */ $write() ?></div>
+    <?php endif; ?>
+    <?= /* @noEscape */ $formBelow ? '' : $form() ?>
+    <?= /* @noEscape */ $list ?>
+    <?= /* @noEscape */ $formBelow ? $form() : '' ?>
+</div>
+<?= /* @noEscape */ $rest ?>
+<?= /* @noEscape */ $init('.smcr-t8') ?>

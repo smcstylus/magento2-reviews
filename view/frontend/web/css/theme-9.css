@@ -1,0 +1,52 @@
+/**
+ * SMCstylus_Reviews – theme 9 "Conversation": a chat header, the reviews as message bubbles, the shop replies as
+ * answers on the right, the form as a message box.
+ */
+.smcr-t9 { margin-top: 10px; }
+.smcr-t9 .smcr-top { margin: 0 0 14px; }
+.smcr-t9 .smcr-chead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 12px 16px; background: var(--smcr-soft); border-radius: 14px; margin: 0 0 20px; }
+.smcr-t9 .smcr-av--shop, .smcr-t9 .smcr-shop .smcr-av { background: #111; }
+.smcr-t9 .smcr-ti { flex: 1; min-width: 180px; }
+.smcr-t9 .smcr-ti b { display: block; font: 500 15px var(--smcr-head); text-transform: uppercase; letter-spacing: .04em; }
+.smcr-t9 .smcr-ti > span { font-size: 12px; color: #555; }
+.smcr-t9 .smcr-ti .smcr-none { margin: 0; font-size: 12px; }
+.smcr-t9 .smcr-write { border-radius: 999px; }
+
+.smcr-t9 .smcr-list { max-width: 780px; margin: 0 auto; }
+.smcr-t9 .smcr-thread { display: flex; flex-direction: column; gap: 6px; }
+.smcr-t9 .smcr-msg { display: flex; gap: 10px; align-items: flex-end; margin-top: 10px; }
+.smcr-t9 .smcr-msg .smcr-av { width: 34px; height: 34px; font-size: 14px; }
+.smcr-t9 .smcr-bub { background: var(--smcr-soft); border-radius: 18px 18px 18px 4px; padding: 12px 16px; max-width: 85%; min-width: 0; }
+.smcr-t9 .smcr-meta { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: center; font-size: 12px; }
+.smcr-t9 .smcr-meta b { font-size: 13px; }
+.smcr-t9 .smcr-title { font-size: 14px; line-height: 1.4; font-weight: 700; margin: 6px 0 0; }
+.smcr-t9 .smcr-text { margin: 4px 0 0; }
+.smcr-t9 .smcr-help { margin: 4px 0 0 44px; }
+.smcr-t9 .smcr-shop { flex-direction: row-reverse; }
+.smcr-t9 .smcr-shop .smcr-bub { background: #111; color: #fff; border-radius: 18px 18px 4px 18px; }
+.smcr-t9 .smcr-shop .smcr-meta b { font: 500 13px var(--smcr-head); text-transform: uppercase; letter-spacing: .04em; color: var(--smcr-star); }
+.smcr-t9 .smcr-shop .smcr-date { color: #bbb; }
+
+/* message box */
+.smcr-t9 .smcr-composer { max-width: 780px; margin: 0 auto 26px; border: 1px solid var(--smcr-line); border-radius: 20px; padding: 16px 18px; box-shadow: 0 8px 24px rgba(0, 0, 0, .07); }
+.smcr-t9 #product-review-container + .smcr-form .smcr-composer { margin: 26px auto 0; }
+.smcr.smcr-t9 .smcr-composer input.input-text { border-radius: 999px; padding: 9px 16px; background: var(--smcr-soft); border-color: transparent; }
+.smcr.smcr-t9 .smcr-composer textarea { border-radius: 14px; padding: 10px 16px; background: var(--smcr-soft); border-color: transparent; }
+.smcr.smcr-t9 .smcr-composer input.input-text:focus, .smcr.smcr-t9 .smcr-composer textarea:focus { background: #fff; border-color: var(--smcr-accent); outline: 0; }
+.smcr-t9 .smcr-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.smcr-t9 .smcr-foot .review-form-actions { margin-left: auto; }
+.smcr-t9 .smcr-foot .actions-primary { flex-direction: row-reverse; }
+.smcr.smcr-t9 .smcr-composer .action.submit { border-radius: 999px; padding: 10px 22px; }
+
+@media (max-width: 480px) {
+    .smcr-t9 .smcr-bub { max-width: 100%; }
+    .smcr-t9 .smcr-msg .smcr-av { display: none; }
+    .smcr-t9 .smcr-help { margin-left: 4px; }
+    .smcr-t9 .smcr-shop .smcr-bub { margin-left: 24px; }
+    .smcr-t9 .smcr-composer { padding: 14px; }
+}
+/* photos: round "Add photos" in the composer, thumbnails inside the bubble */
+.smcr-t9 .smcr-foot .smcr-addph-field { margin: 0; }
+.smcr.smcr-t9 .smcr-composer .smcr-addph { border-radius: 999px; }
+.smcr-t9 .smcr-composer .smcr-addph .smcr-plus { border-radius: 50%; }
+.smcr-t9 .smcr-bub .smcr-photos { margin-top: 8px; }

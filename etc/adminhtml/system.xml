@@ -1,0 +1,183 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – System configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="smc_reviews" translate="label" sortOrder="380" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Reviews</label>
+            <tab>smcstylus</tab>
+            <resource>SMCstylus_Reviews::config</resource>
+            <group id="general" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <comment>The product Reviews tab in the chosen theme. Magento's reviews, ratings and moderation stay as they are; when the module is off for a store view, the theme's own Reviews tab comes back.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="theme" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Theme</label>
+                    <source_model>SMCstylus\Reviews\Model\Themes</source_model>
+                    <comment>Summary, list and form change together. A theme that is not available yet shows theme 1.</comment>
+                </field>
+                <field id="per_page" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Reviews per Page</label>
+                    <source_model>SMCstylus\Reviews\Model\Config\Source\PerPage</source_model>
+                    <comment>Only reviews are counted; a shop reply belongs to its review. The pages appear only when there are more reviews.</comment>
+                </field>
+                <field id="default_sort" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Default Sort</label>
+                    <source_model>SMCstylus\Reviews\Model\Config\Source\Sort</source_model>
+                </field>
+                <field id="show_sort" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show the Sort Control</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="show_summary" translate="label comment" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Show the Summary</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Average rating, number of reviews per star and the "Write a review" button.</comment>
+                </field>
+                <field id="form_collapsed" translate="label comment" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Hide the Form until "Write a review"</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>The form is always open when the product has no reviews yet.</comment>
+                </field>
+                <field id="form_position" translate="label comment" type="select" sortOrder="75" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Form Position</label>
+                    <source_model>SMCstylus\Reviews\Model\Config\Source\FormPosition</source_model>
+                    <comment>Where the review form opens: above or below the list of reviews.</comment>
+                </field>
+                <field id="guest_link" translate="label" type="label" sortOrder="80" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Guest Reviews</label>
+                    <frontend_model>SMCstylus\Reviews\Block\Adminhtml\System\GuestLink</frontend_model>
+                </field>
+            </group>
+            <group id="reply" translate="label comment" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Shop Reply</label>
+                <comment>Write the reply in Marketing > All Reviews, on the review. It is shown under the review.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="label" translate="label comment" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Reply Label</label>
+                    <comment>{{store name}} is replaced by the store name of Stores > Configuration > General > Store Information. The default label is translated into the store's language; a label typed here is shown as typed.</comment>
+                </field>
+                <field id="email" translate="label comment" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email the Author when Answered</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Only when "Notify the author by email" is ticked on the review and the author has a customer account. Guests leave no email address.</comment>
+                </field>
+                <field id="email_template" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                    <depends><field id="email">1</field></depends>
+                </field>
+                <field id="sender" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                    <depends><field id="email">1</field></depends>
+                </field>
+            </group>
+            <group id="verified" translate="label comment" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Verified Buyer</label>
+                <comment>"Verified buyer" is shown when the author's customer account, or its email address, has an order with this product in one of the statuses below.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="statuses" translate="label comment" type="multiselect" sortOrder="20" showInDefault="1" canRestore="1">
+                    <label>Order Statuses that Count as Bought</label>
+                    <source_model>Magento\Sales\Model\ResourceModel\Order\Status\Collection</source_model>
+                    <comment>All store views. After a change, run bin/magento smcstylus:reviews:verify to update the existing reviews.</comment>
+                </field>
+            </group>
+            <group id="photos" translate="label comment" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Customer Photos</label>
+                <comment>"Add photos" in the review form. The photos are checked, turned into new JPEG files without their camera data (EXIF, GPS), made at most 1600 px wide or high and shown only once the review is approved. Delete a photo in Marketing > All Reviews, on the review.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="max_count" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Maximum Photos per Review</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-10</validate>
+                </field>
+                <field id="max_size" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Maximum Size per Photo (MB)</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-20</validate>
+                </field>
+                <field id="types" translate="label" type="multiselect" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Allowed Types</label>
+                    <source_model>SMCstylus\Reviews\Model\Config\Source\PhotoTypes</source_model>
+                    <comment>A type the server cannot read (WebP needs PHP GD with WebP) is never accepted.</comment>
+                </field>
+            </group>
+            <group id="votes" translate="label comment" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Helpful Votes</label>
+                <comment>"Was this helpful? Yes / No" under every review: one vote per visitor and review. The "Most helpful" sort uses it.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="jsonld" translate="label comment" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Rich Results (JSON-LD)</label>
+                <comment>Adds the average rating and the top reviews of the product for Google, as JSON-LD. The review list then has no microdata of its own, so nothing is counted twice.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="output" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Output</label>
+                    <source_model>SMCstylus\Reviews\Model\Config\Source\JsonLdOutput</source_model>
+                    <comment><![CDATA["Own JSON-LD script": a Product with the rating and the 5 most helpful reviews, for themes without product JSON-LD. "Add to the theme's product JSON-LD": no script of its own; the rating and the 5 latest reviews go into the theme's Product (the theme reads the block smcstylus.reviews.jsonld.data), so Google sees one product.]]></comment>
+                    <depends><field id="enabled">1</field></depends>
+                </field>
+            </group>
+            <!-- Review request email: settings only for now, the cron and the email are built in phase 4 -->
+            <group id="request" translate="label comment" sortOrder="70" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Review Request Email</label>
+                <comment>One email per order, ever: the products of the order with five clickable stars, sent a set number of days after the order reached one of the statuses. Sent every day at 10:00 by the cron; addresses that unsubscribed are never mailed again. The sent emails are under SMCstylus Tools > Reviews > Review Emails.</comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Enabled</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="days" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Days after the Order Reached the Statuses</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-0-365</validate>
+                </field>
+                <field id="statuses" translate="label" type="multiselect" sortOrder="30" showInDefault="1" canRestore="1">
+                    <label>Order Statuses</label>
+                    <source_model>Magento\Sales\Model\ResourceModel\Order\Status\Collection</source_model>
+                </field>
+                <field id="email_template" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+                <field id="sender" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="only_not_reviewed" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Only Customers who Did Not Review the Product Yet</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="start_date" translate="label comment" type="text" sortOrder="70" showInDefault="1">
+                    <label>Start Date</label>
+                    <backend_model>SMCstylus\Reviews\Model\Config\Backend\StartDate</backend_model>
+                    <comment>Orders placed before this date (YYYY-MM-DD) are never emailed. Empty: the day the email is first switched on.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

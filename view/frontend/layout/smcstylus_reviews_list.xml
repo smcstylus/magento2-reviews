@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – Review list (review/product/listAjax) with the module on: the module's list block in the configured theme.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<layout xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/layout_generic.xsd">
+    <referenceBlock name="product.info.product_additional_data" remove="true"/>
+    <referenceContainer name="root">
+        <block class="SMCstylus\Reviews\Block\ListView" name="smcstylus.reviews.list" before="-" template="SMCstylus_Reviews::theme.phtml" ifconfig="catalog/review/active">
+            <arguments>
+                <argument name="theme_part" xsi:type="string">list</argument>
+                <argument name="view_model" xsi:type="object">SMCstylus\Reviews\ViewModel\Reviews</argument>
+            </arguments>
+        </block>
+    </referenceContainer>
+</layout>

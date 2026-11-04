@@ -1,0 +1,34 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 10 "Filters", Reviews tab: the average with the share of 4-5 star reviews, the form as
+ * an accordion ("Write a review" opens and closes it), then the list with its filter buttons (all, per star,
+ * verified buyers) and "Read more" on long texts.
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_tab.phtml');
+$accordion = '<div class="smcr-acc">' . $write('smcr-acc-head') . $form('smcr-acc-body') . '</div>';
+?>
+<div class="smcr smcr-t10<?= $total ? '' : ' smcr--empty' ?>">
+    <?php if ($showSummary): ?>
+        <div class="smcr-fsum">
+            <div class="smcr-fscore">
+                <?php if ($total): ?>
+                    <span class="smcr-k"><?= $escaper->escapeHtml($viewModel->average($sum['average'])) ?></span>
+                    <div>
+                        <?= /* @noEscape */ $avgStars('big') ?>
+                        <div class="smcr-date"><?= $escaper->escapeHtml($viewModel::countLabel($total)) ?><?php if ($sum['voted']): ?> · <?= $escaper->escapeHtml(__('%1 of %2 give 4 or 5 stars', $viewModel::good($sum), $sum['voted'])) ?><?php endif; ?></div>
+                    </div>
+                <?php else: ?>
+                    <?= /* @noEscape */ $none ?>
+                <?php endif; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+    <?= /* @noEscape */ $formBelow ? '' : $accordion ?>
+    <?= /* @noEscape */ $list ?>
+    <?= /* @noEscape */ $formBelow ? $accordion : '' ?>
+</div>
+<?= /* @noEscape */ $rest ?>
+<?= /* @noEscape */ $init('.smcr-t10') ?>

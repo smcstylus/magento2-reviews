@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – Default Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <smc_reviews>
+            <general>
+                <enabled>0</enabled>
+                <theme>1</theme>
+                <per_page>10</per_page>
+                <default_sort>newest</default_sort>
+                <show_sort>1</show_sort>
+                <show_summary>1</show_summary>
+                <form_collapsed>1</form_collapsed>
+                <form_position>above</form_position>
+            </general>
+            <reply>
+                <enabled>1</enabled>
+                <label>Reply from {{store name}}</label>
+                <email>0</email>
+                <email_template>smc_reviews_reply_email_template</email_template>
+                <sender>general</sender>
+            </reply>
+            <verified>
+                <enabled>1</enabled>
+                <statuses>complete</statuses>
+            </verified>
+            <photos>
+                <enabled>0</enabled>
+                <max_count>4</max_count>
+                <max_size>5</max_size>
+                <types>jpg,png,webp</types>
+            </photos>
+            <votes>
+                <enabled>1</enabled>
+            </votes>
+            <jsonld>
+                <enabled>1</enabled>
+                <output>own</output>
+            </jsonld>
+            <request>
+                <enabled>0</enabled>
+                <days>7</days>
+                <statuses>complete</statuses>
+                <email_template>smc_reviews_request_email_template</email_template>
+                <sender>general</sender>
+                <only_not_reviewed>1</only_not_reviewed>
+            </request>
+        </smc_reviews>
+    </default>
+</config>

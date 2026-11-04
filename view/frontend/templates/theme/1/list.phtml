@@ -1,0 +1,92 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 1 "Summary + list", review list (loaded by process-reviews, cached by the full page
+ * cache): count and sort, then per review the name, stars, "Verified buyer" and date on one row, the title, the
+ * text, the customer photos, "Was this helpful?" and the shop reply; Magento's pager below. The helpful counts in this HTML may be
+ * old: reviews.js loads the current ones. Schema.org microdata only when the JSON-LD rich results are off.
+ *
+ * @var \SMCstylus\Reviews\Block\ListView $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_list.phtml');
+$current = $viewModel->currentSort();
+?>
+<?php if (count($items)): ?>
+    <div class="block review-list smcr-list" id="customer-reviews">
+        <div class="smcr-toolbar">
+            <span class="smcr-total"><?= $escaper->escapeHtml($viewModel::countLabel($total)) ?></span>
+            <?php if ($viewModel->showSort() && $total > 1): ?>
+                <label class="smcr-sort">
+                    <span><?= $escaper->escapeHtml(__('Sort by')) ?></span>
+                    <select>
+                        <?php foreach ($viewModel->sortOptions((int)$block->getProductId()) as $code => [$label, $url]): ?>
+                            <option value="<?= $escaper->escapeUrl($url) ?>"<?= $code === $current ? ' selected' : '' ?>><?= $escaper->escapeHtml($label) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </label>
+            <?php endif; ?>
+        </div>
+        <ol class="items review-items">
+            <?php foreach ($items as $review): ?>
+                <?php
+                $id = (int)$review->getId();
+                $rating = $review->getData('smc_rating');
+                $pct = $rating === null ? null : (float)$rating * 20;
+                $date = $block->formatDate($review->getCreatedAt(), \IntlDateFormatter::SHORT);
+                $reply = $showReply ? trim((string)$review->getData('smc_reply')) : '';
+                ?>
+                <li class="item review-item smcr-item"<?= /* @noEscape */ $attr('itemscope itemprop="review" itemtype="http://schema.org/Review"') ?>>
+                    <div class="smcr-row">
+                        <span>
+                            <strong class="smcr-who"<?= /* @noEscape */ $attr('itemprop="author"') ?>><?= $escaper->escapeHtml($review->getNickname()) ?></strong>
+                            <?php if ($pct !== null): ?>
+                                <span class="smcr-stars smcr-w<?= (int)$viewModel::step($pct) ?>" role="img"
+                                      aria-label="<?= $escaper->escapeHtmlAttr(__('%1 of 5 stars', $viewModel->average($pct / 20))) ?>"<?= /* @noEscape */ $attr('itemprop="reviewRating" itemscope itemtype="http://schema.org/Rating"') ?>>
+                                    <?php if ($micro): ?>
+                                        <meta itemprop="worstRating" content="1"/>
+                                        <meta itemprop="bestRating" content="5"/>
+                                        <meta itemprop="ratingValue" content="<?= $escaper->escapeHtmlAttr(round($pct / 20, 1)) ?>"/>
+                                    <?php endif; ?>
+                                    <span></span>
+                                </span>
+                            <?php endif; ?>
+                            <?php if ($showVerified && $review->getData('smc_verified')): ?>
+                                <span class="smcr-vb"><?= $escaper->escapeHtml(__('Verified buyer')) ?></span>
+                            <?php endif; ?>
+                        </span>
+                        <time class="smcr-date" datetime="<?= $escaper->escapeHtmlAttr(substr((string)$review->getCreatedAt(), 0, 10)) ?>"<?= /* @noEscape */ $attr('itemprop="datePublished"') ?>><?= $escaper->escapeHtml($date) ?></time>
+                    </div>
+                    <?php if (trim((string)$review->getTitle()) !== ''): ?>
+                        <h4 class="smcr-title"<?= /* @noEscape */ $attr('itemprop="name"') ?>><?= $escaper->escapeHtml($review->getTitle()) ?></h4>
+                    <?php endif; ?>
+                    <div class="smcr-text"<?= /* @noEscape */ $attr('itemprop="description"') ?>><?= /* @noEscape */ nl2br($escaper->escapeHtml($review->getDetail())) ?></div>
+                    <?= /* @noEscape */ $photos($review) ?>
+                    <?php if ($showVotes): ?>
+                        <div class="smcr-help" data-smcr-vote="<?= $id ?>">
+                            <span><?= $escaper->escapeHtml(__('Was this helpful?')) ?></span>
+                            <button type="button" data-value="1" aria-pressed="false"><?= $escaper->escapeHtml(__('Yes')) ?> (<b><?= (int)$review->getData('smc_yes') ?></b>)</button>
+                            <span aria-hidden="true">·</span>
+                            <button type="button" data-value="-1" aria-pressed="false"><?= $escaper->escapeHtml(__('No')) ?> (<b><?= (int)$review->getData('smc_no') ?></b>)</button>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($reply !== ''): ?>
+                        <div class="smcr-reply">
+                            <div class="smcr-reply-head">
+                                <b><?= $escaper->escapeHtml($replyLabel) ?></b>
+                                <?php if ($review->getData('smc_reply_at')): ?>
+                                    <span class="smcr-date"><?= $escaper->escapeHtml($block->formatDate($review->getData('smc_reply_at'), \IntlDateFormatter::SHORT)) ?></span>
+                                <?php endif; ?>
+                            </div>
+                            <p><?= /* @noEscape */ nl2br($escaper->escapeHtml($reply)) ?></p>
+                        </div>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+        <?php if ($viewModel->showPager($total)): ?>
+            <div class="toolbar review-toolbar smcr-pager">
+                <?= $block->getChildHtml('toolbar') ?>
+            </div>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

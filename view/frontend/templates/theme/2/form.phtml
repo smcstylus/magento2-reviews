@@ -1,0 +1,29 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 2 "Card with initial", review form: a card with a brown border, laid out like a review:
+ * a "?" circle in place of the initial, the heading, the stars on the right; name and title side by side, the text,
+ * "Add photos" (when on), Submit and Cancel.
+ *
+ * @var \Magento\Review\Block\Form $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_form.phtml');
+?>
+<div class="block review-add smcr-fx smcr-card smcr-formcard">
+    <?php if ($allowed): ?>
+        <?= /* @noEscape */ $formStart ?>
+            <div class="smcr-fcard-top">
+                <span class="smcr-av smcr-av--q" aria-hidden="true">?</span>
+                <div class="smcr-fcard-who"><?= /* @noEscape */ $heading() ?></div>
+                <?= /* @noEscape */ $rating() ?>
+            </div>
+            <div class="smcr-g2"><?= /* @noEscape */ $field('nickname') . $field('title') ?></div>
+            <?= /* @noEscape */ $field('detail') ?>
+            <?= /* @noEscape */ $photos ?>
+            <?= /* @noEscape */ $actions() ?>
+            <?= /* @noEscape */ $note ?>
+        <?= /* @noEscape */ $formEnd ?>
+    <?php else: ?>
+        <?= /* @noEscape */ $heading() . $notLogged ?>
+    <?php endif; ?>
+</div>

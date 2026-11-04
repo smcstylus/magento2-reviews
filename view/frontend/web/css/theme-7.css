@@ -1,0 +1,65 @@
+/**
+ * SMCstylus_Reviews – theme 7 "Mosaic": summary tiles, review cards in columns like stones in a wall, the form as
+ * a floating panel on the right (a bottom sheet on phones).
+ */
+.smcr-t7 { margin-top: 10px; }
+.smcr-t7 .smcr-top { margin: 0 0 14px; }
+
+/* tiles */
+.smcr-t7 .smcr-tiles { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 18px; }
+.smcr-t7 .smcr-tile { flex: 1 1 160px; border-radius: 10px; padding: 16px; background: var(--smcr-soft); }
+.smcr-t7 .smcr-tile--main { flex-grow: 1.1; background: var(--smcr-accent); color: #fff; }
+.smcr-t7 .smcr-tile--bars { flex: 1.4 1 220px; }
+.smcr-t7 .smcr-tile--main .smcr-stars { --smcr-star-off: rgba(255, 255, 255, .35); color: rgba(255, 255, 255, .35); font-size: 16px; }
+.smcr-t7 .smcr-tile--main .smcr-none { color: #fff; margin: 0 0 10px; }
+.smcr-t7 .smcr-k { font: 500 36px/1 var(--smcr-head); }
+.smcr-t7 .smcr-lb { font-size: 12px; opacity: .9; margin-top: 4px; }
+.smcr-t7 .smcr-tile .smcr-bars { margin: 0; }
+.smcr-t7 .smcr-tile--main .smcr-write { margin-top: 12px; background: #fff; color: #111; border-color: #fff; }
+.smcr-t7 .smcr-tile--main .smcr-write.on { background: transparent; color: #fff; }
+
+/* wall + panel */
+.smcr-t7 .smcr-layout { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "wall panel"; align-items: start; }
+.smcr-t7 .smcr-wall { grid-area: wall; min-width: 0; }
+.smcr-t7 .smcr-drawer { grid-area: panel; width: 330px; margin-left: 22px; position: sticky; top: 90px; z-index: 5; }
+.smcr-t7 .smcr-panel {
+    position: relative; background: #fff; border-radius: 14px; padding: 22px 20px 20px; margin: 0;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .05);
+}
+.smcr-t7 .smcr-panel .smcr-fh { padding-right: 30px; }
+.smcr.smcr-t7 .smcr-fx .smcr-x {
+    position: absolute; right: 8px; top: 6px; width: 36px; height: 36px; padding: 0; border-radius: 50%; font-size: 24px; line-height: 1;
+    color: #666; text-decoration: none;
+}
+.smcr.smcr-t7 .smcr-fx .smcr-x:hover { background: var(--smcr-soft); }
+.smcr-t7 .smcr-handle { display: none; width: 44px; height: 5px; border-radius: 3px; background: #ccc; margin: -10px auto 14px; }
+
+.smcr-t7 .smcr-mas { columns: 2 230px; column-gap: 14px; }
+.smcr-t7 .smcr-mc {
+    display: inline-block; width: 100%; box-sizing: border-box; break-inside: avoid; margin: 0 0 14px; border: 1px solid var(--smcr-line);
+    border-radius: 12px; padding: 16px; background: #fff;
+}
+.smcr-t7 .smcr-mc.smcr-lo { background: #fbfaf8; }
+.smcr-t7 .smcr-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.smcr-t7 .smcr-hd .smcr-stars { font-size: 16px; }
+.smcr-t7 .smcr-title { font: 500 16px var(--smcr-head); margin: 10px 0 0; }
+.smcr-t7 .smcr-text { font-size: 13px; margin-top: 8px; }
+.smcr-t7 .smcr-by { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; flex-wrap: wrap; }
+
+@media (max-width: 1023px) {
+    .smcr-t7 .smcr-drawer { width: 290px; }
+}
+@media (max-width: 767px) {
+    .smcr-t7 .smcr-layout { display: block; }
+    /* bottom sheet */
+    .smcr-t7 .smcr-drawer {
+        position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; margin: 0; max-height: 85vh; overflow-y: auto; z-index: 1000;
+        border-radius: 18px 18px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .18);
+    }
+    .smcr-t7 .smcr-panel { border-radius: 18px 18px 0 0; box-shadow: none; padding: 22px 16px 20px; }
+    .smcr-t7 .smcr-handle { display: block; }
+    .smcr-t7 .smcr-mas { columns: 1; }
+}
+/* tile "reviews with photos" */
+.smcr-t7 .smcr-thumbs { display: flex; gap: 4px; margin-top: 8px; }
+.smcr-t7 .smcr-thumbs img { width: 40px; height: 40px; object-fit: cover; border-radius: 4px; }

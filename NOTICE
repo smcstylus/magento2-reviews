@@ -1,0 +1,12 @@
+SMCstylus_Reviews
+Copyright (c) 2026 Mihai Calin Simion (SMCstylus, https://smcstylus.com)
+Licensed under the MIT License; see LICENSE.
+
+This module includes parts that come from others, each under its own licence:
+
+view/frontend/templates/theme/*/form.phtml
+    Based on Magento_Review's review form template (Magento/Review), with the
+    layout, texts and star hints of the theme changed; the fields, their names
+    and Magento's validation and submit scripts are kept.
+    Copyright (c) Magento, Inc. Used under the Academic Free License 3.0
+    (AFL-3.0): https://opensource.org/licenses/AFL-3.0

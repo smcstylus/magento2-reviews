@@ -1,0 +1,56 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 10 "Filters", review list: filter buttons (all, 5★ ... 1★, with photos, verified buyers; with the
+ * count of each from the summary), count and sort, then per review author, stars, date, "Verified buyer", title,
+ * the text cut to two lines with "Read more", votes and shop reply; "More reviews".
+ * A filter hides the other reviews of the page at once (reviews.js) and reloads the list with stars=N, photos=1 or verified=1,
+ * so the server filters every page; sort and pages keep it.
+ *
+ * @var \SMCstylus\Reviews\Block\ListView $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_list.phtml');
+$productId = (int)$block->getProductId();
+$sum = $viewModel->summary($productId);
+$starsOn = $viewModel->starFilter();
+$verifiedOn = $viewModel->verifiedFilter();
+$photosOn = $viewModel->photoFilter();
+$chips = [['all', __('All'), $sum['total'], !$starsOn && !$verifiedOn && !$photosOn, $viewModel->listUrl($productId)]];
+for ($s = 5; $s >= 1; $s--) {
+    $chips[] = ['s' . $s, $s . '<span class="smcr-s">★</span>', $sum['stars'][$s], $starsOn === $s, $viewModel->listUrl($productId, null, $s)];
+}
+if ($viewModel->photosEnabled()) {
+    $chips[] = ['ph', __('With photos'), $sum['photos'], $photosOn, $viewModel->listUrl($productId, null, 0, false, true)];
+}
+if ($showVerified) {
+    $chips[] = ['vf', __('Verified'), $sum['verified'], $verifiedOn, $viewModel->listUrl($productId, null, 0, true)];
+}
+?>
+<?php if (count($items) || $starsOn || $verifiedOn || $photosOn): ?>
+    <div class="block review-list smcr-list" id="customer-reviews">
+        <div class="smcr-chips" role="group" aria-label="<?= $escaper->escapeHtmlAttr(__('Filter the reviews')) ?>">
+            <?php foreach ($chips as [$code, $label, $count, $on, $url]): ?>
+                <button type="button" class="smcr-chip" data-smcr-filter="<?= $escaper->escapeHtmlAttr($code) ?>" data-url="<?= $escaper->escapeUrl($url) ?>" aria-pressed="<?= $on ? 'true' : 'false' ?>">
+                    <?= /* @noEscape */ $code[0] === 's' ? $label : $escaper->escapeHtml($label) ?> <span class="smcr-c">(<?= (int)$count ?>)</span>
+                </button>
+            <?php endforeach; ?>
+        </div>
+        <?php if (count($items)): ?>
+            <?= /* @noEscape */ $toolbar() ?>
+            <ol class="smcr-items" data-smcr-items>
+                <?php foreach ($items as $review): ?>
+                    <li class="smcr-item smcr-fitem"<?= /* @noEscape */ $itemAttr($review) ?>>
+                        <div class="smcr-hd"><?= /* @noEscape */ $who($review, 'b') . $stars($review) . $date($review) . $badge($review) ?></div>
+                        <?= /* @noEscape */ $title($review) . $text($review, 'smcr-text smcr-clamp') ?>
+                        <button type="button" class="smcr-rm" data-smcr-readmore data-less="<?= $escaper->escapeHtmlAttr(__('Read less')) ?>" aria-expanded="false" hidden><?= $escaper->escapeHtml(\SMCstylus\Reviews\ViewModel\Reviews::phrase(__('Read more (review text)'), 'Read more')) ?></button>
+                        <?= /* @noEscape */ $photos($review) ?>
+                        <?= /* @noEscape */ $votes($review) . $reply($review) ?>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+            <?= /* @noEscape */ $more() ?>
+        <?php else: ?>
+            <div class="smcr-nomatch"><?= $escaper->escapeHtml(__('No review matches this filter.')) ?></div>
+        <?php endif; ?>
+    </div>
+<?php endif; ?>

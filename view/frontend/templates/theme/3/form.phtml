@@ -1,0 +1,31 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 3 "Two columns", review form on the two columns of the list: heading, "Your rating"
+ * and "Add photos" (when on) on the left; name and title, the text, Submit and Cancel on the right.
+ *
+ * @var \Magento\Review\Block\Form $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_form.phtml');
+?>
+<div class="block review-add smcr-fx smcr-bform">
+    <?php if ($allowed): ?>
+        <?= /* @noEscape */ $formStart ?>
+            <div class="smcr-b">
+                <div class="smcr-side">
+                    <?= /* @noEscape */ $heading() ?>
+                    <?= /* @noEscape */ $rating() ?>
+                    <?= /* @noEscape */ $photos ?>
+                </div>
+                <div>
+                    <div class="smcr-g2"><?= /* @noEscape */ $field('nickname') . $field('title') ?></div>
+                    <?= /* @noEscape */ $field('detail') ?>
+                    <?= /* @noEscape */ $actions() ?>
+                    <?= /* @noEscape */ $note ?>
+                </div>
+            </div>
+        <?= /* @noEscape */ $formEnd ?>
+    <?php else: ?>
+        <?= /* @noEscape */ $heading() . $notLogged ?>
+    <?php endif; ?>
+</div>

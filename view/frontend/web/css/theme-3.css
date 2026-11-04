@@ -1,0 +1,41 @@
+/**
+ * SMCstylus_Reviews – theme 3 "Two columns": who/when/rating on the left, the words on the right; the summary and
+ * the form use the same columns, stacked on phones.
+ */
+.smcr-t3 { margin-top: 10px; }
+.smcr-t3 .smcr-b { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; border-top: 1px solid var(--smcr-line); padding: 20px 0; }
+.smcr-t3 .smcr-side .smcr-who { display: block; margin-bottom: 2px; }
+.smcr-t3 .smcr-side .smcr-stars { font-size: 16px; }
+.smcr-t3 .smcr-side .smcr-date { display: block; margin: 6px 0; }
+.smcr-t3 .smcr-title { font: 500 17px var(--smcr-head); margin: 0; }
+.smcr-t3 .smcr-text { margin-top: 8px; }
+.smcr-t3 .smcr-title + .smcr-text { margin-top: 8px; }
+.smcr-t3 .smcr-b > div > .smcr-text:first-child { margin-top: 0; }
+.smcr-t3 .smcr-ghost { background: transparent; color: var(--smcr-button); }
+.smcr-t3 .smcr-ghost:hover, .smcr-t3 .smcr-ghost.on { background: var(--smcr-button); color: var(--smcr-button-text); }
+.smcr-t3 .smcr-top { margin: 0 0 14px; }
+
+/* summary */
+.smcr-t3 .smcr-bsum { border-top: 0; padding-top: 0; align-items: center; }
+.smcr-t3 .smcr-score { font: 500 46px/1 var(--smcr-head); }
+.smcr-t3 .smcr-bsum .smcr-bars { max-width: 420px; margin: 0 0 12px; }
+.smcr-t3 .smcr-bsum .smcr-none { margin: 0 0 12px; }
+
+/* form */
+.smcr-t3 .smcr-bform { background: #fcfbfa; border: 1px solid var(--smcr-line); border-radius: 6px; padding: 0 20px; margin: 8px 0 12px; }
+.smcr-t3 .smcr-bform .smcr-b { border-top: 0; }
+.smcr-t3 .smcr-bform > .smcr-fh, .smcr-t3 .smcr-bform > .smcr-for { padding-top: 20px; }
+.smcr-t3 .review-field-ratings > .label {
+    position: static; width: auto; height: auto; margin: 0 0 4px; overflow: visible; clip: auto; font: 500 13px var(--smcr-head); text-transform: uppercase;
+}
+.smcr-t3 .review-field-ratings > .label::after { content: "*"; color: #e02b27; margin-left: 5px; }
+.smcr-t3 .review-field-rating { flex-direction: column; align-items: flex-start; }
+.smcr-t3 .smcr-g2 { grid-template-columns: minmax(0, 1fr); }
+
+@media (min-width: 1024px) {
+    .smcr-t3 .smcr-g2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+    .smcr-t3 .smcr-b { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .smcr-t3 .smcr-bform .smcr-b { gap: 4px; }
+}

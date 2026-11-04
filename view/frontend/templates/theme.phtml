@@ -1,0 +1,11 @@
+<?php
+/**
+ * SMCstylus_Reviews – Renders the part (tab, list or form) of the configured theme: theme/<n>/<part>.phtml.
+ * The block stays the same, so the theme template has $block, $escaper and the view model like any other.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \SMCstylus\Reviews\ViewModel\Reviews $viewModel
+ */
+$viewModel = $block->getData('view_model');
+?>
+<?= /* @noEscape */ $block->fetchView($block->getTemplateFile($viewModel->template((string)$block->getData('theme_part')))) ?>

@@ -1,0 +1,57 @@
+<?php
+/**
+ * SMCstylus_Reviews – Review Emails page: state, counts and the latest 200 handled orders.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ *
+ * @var \SMCstylus\Reviews\Block\Adminhtml\Requests $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+$stores = $block->getEnabledStores();
+$counts = $block->getCounts();
+$rows = $block->getRows();
+?>
+<div class="admin__data-grid-wrap">
+    <?php if (!$stores): ?>
+        <div class="message message-warning"><div>
+            <?= $escaper->escapeHtml(__('The review request email is off on every store view.')) ?>
+            <a href="<?= $escaper->escapeUrl($block->getConfigUrl()) ?>"><?= $escaper->escapeHtml(__('Open the settings')) ?></a>
+        </div></div>
+    <?php else: ?>
+        <p><?= $escaper->escapeHtml(__('On for: %1. Orders placed from %2 on. Sent every day at 10:00.', implode(', ', $stores), $block->getStartDate() ?: __('the first run'))) ?></p>
+    <?php endif; ?>
+    <p>
+        <?= $escaper->escapeHtml(__('%1 orders handled, %2 emails sent. %3 addresses unsubscribed.', array_sum($counts), $counts['sent'] ?? 0, $block->getOptOuts())) ?>
+    </p>
+    <?php if ($rows): ?>
+        <table class="data-grid" style="margin-top: 15px">
+            <thead><tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Date (UTC)')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Order')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Store View')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Status')) ?></th>
+            </tr></thead>
+            <tbody>
+            <?php foreach ($rows as $row): ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml((string)$row['sent_at']) ?></td>
+                    <td>
+                        <?php if ($row['increment_id'] !== null): ?>
+                            <a href="<?= $escaper->escapeUrl($block->getOrderUrl((int)$row['order_id'])) ?>"><?= $escaper->escapeHtml($row['increment_id']) ?></a>
+                        <?php else: ?>
+                            <?= $escaper->escapeHtml(__('deleted order #%1', (int)$row['order_id'])) ?>
+                        <?php endif; ?>
+                    </td>
+                    <td><?= $escaper->escapeHtml($block->storeName((int)$row['store_id'])) ?></td>
+                    <td><?= $escaper->escapeHtml($block->statusLabel((string)$row['status'])) ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php else: ?>
+        <p><?= $escaper->escapeHtml(__('No review request email yet.')) ?></p>
+    <?php endif; ?>
+</div>

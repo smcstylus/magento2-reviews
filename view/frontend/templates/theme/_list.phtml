@@ -1,0 +1,152 @@
+<?php
+/**
+ * SMCstylus_Reviews – Pieces of the review list shared by the themes (included by theme/<n>/list.phtml). The list
+ * is loaded by process-reviews and cached by the full page cache: the helpful counts in it may be old, reviews.js
+ * loads the current ones. Schema.org microdata only when the JSON-LD rich results are off.
+ *
+ * Defines: $viewModel, $items, $total, $micro, $showReply, $showVerified, $showVotes, $replyLabel, $photoMap, $attr(),
+ * $itemAttr(), $stars(), $badge(), $date(), $who(), $title(), $text(), $photos(), $votes(), $reply(), $replyText(), $replyDate(),
+ * $toolbar(), $pager(), $more().
+ *
+ * @var \SMCstylus\Reviews\Block\ListView $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+//phpcs:disable Generic.Files.LineLength
+/** @var \SMCstylus\Reviews\ViewModel\Reviews $viewModel */
+$viewModel = $block->getData('view_model');
+$collection = $block->getReviewsCollection();
+$items = $collection->getItems();
+$micro = !$viewModel->jsonLd();
+$showReply = $viewModel->showReply();
+$showVerified = $viewModel->showVerified();
+$showVotes = $viewModel->showVotes();
+$replyLabel = $viewModel->replyLabel();
+$total = (int)$collection->getSize();
+$attr = static fn(string $attributes): string => $micro ? ' ' . $attributes : '';
+/** review_id => photos (only approved reviews are listed; empty while photos are off) */
+$photoMap = $viewModel->photos($items);
+
+/** Attributes of a review element: microdata, its rounded stars, verified flag and photos (client-side filters of theme 10). */
+$itemAttr = static function ($review) use ($attr, $photoMap): string {
+    $rating = $review->getData('smc_rating');
+
+    return $attr('itemscope itemprop="review" itemtype="http://schema.org/Review"')
+        . ' data-smcr-stars="' . ($rating === null ? 0 : max(1, min(5, (int)round((float)$rating)))) . '"'
+        . ' data-smcr-verified="' . ((int)$review->getData('smc_verified') ? 1 : 0) . '"'
+        . ' data-smcr-photos="' . (isset($photoMap[(int)$review->getId()]) ? 1 : 0) . '"';
+};
+
+/**
+ * The customer photos of a review as thumbnails that open the photo viewer (reviews.js). $style: '' = a row of
+ * thumbnails, 'cover' = full width on top of a card (theme 7), 'sm' = small (theme 6).
+ */
+$photos = static function ($review, string $style = '') use ($photoMap, $escaper): string {
+    $list = $photoMap[(int)$review->getId()] ?? [];
+    if (!$list) {
+        return '';
+    }
+    $html = '<div class="smcr-photos' . ($style !== '' ? ' smcr-photos--' . $style : '') . '" data-smcr-gallery>';
+    foreach ($list as $i => $p) {
+        $scale = min(1, \SMCstylus\Reviews\Model\Photos::THUMB_SIDE / max(1, $p['width'], $p['height']));
+        $html .= '<button type="button" class="smcr-ph" data-smcr-photo="' . $escaper->escapeUrl($p['url']) . '">'
+            . '<img src="' . $escaper->escapeUrl($p['thumb']) . '" alt="' . $escaper->escapeHtmlAttr(__('Photo %1 by %2', $i + 1, (string)$review->getNickname())) . '"'
+            . ' loading="lazy" decoding="async" width="' . max(1, (int)round($p['width'] * $scale)) . '" height="' . max(1, (int)round($p['height'] * $scale)) . '"/></button>';
+    }
+
+    return $html . '</div>';
+};
+
+$stars = static function ($review) use ($viewModel, $escaper, $micro, $attr): string {
+    $rating = $review->getData('smc_rating');
+    if ($rating === null) {
+        return '';
+    }
+    $value = (float)$rating;
+
+    return '<span class="smcr-stars smcr-w' . (int)$viewModel::step($value * 20) . '" role="img" aria-label="'
+        . $escaper->escapeHtmlAttr(__('%1 of 5 stars', $viewModel->average($value))) . '"'
+        . $attr('itemprop="reviewRating" itemscope itemtype="http://schema.org/Rating"') . '>'
+        . ($micro ? '<meta itemprop="worstRating" content="1"/><meta itemprop="bestRating" content="5"/><meta itemprop="ratingValue" content="' . round($value, 1) . '"/>' : '')
+        . '<span></span></span>';
+};
+
+$badge = static function ($review) use ($showVerified, $escaper): string {
+    return $showVerified && $review->getData('smc_verified')
+        ? '<span class="smcr-vb">' . $escaper->escapeHtml(__('Verified buyer')) . '</span>' : '';
+};
+
+$date = static function ($review, int $format = \IntlDateFormatter::SHORT, string $class = 'smcr-date') use ($block, $escaper, $attr): string {
+    return '<time class="' . $class . '" datetime="' . $escaper->escapeHtmlAttr(substr((string)$review->getCreatedAt(), 0, 10)) . '"'
+        . $attr('itemprop="datePublished"') . '>' . $escaper->escapeHtml($block->formatDate($review->getCreatedAt(), $format)) . '</time>';
+};
+
+$who = static function ($review, string $tag = 'strong', string $class = 'smcr-who') use ($escaper, $attr): string {
+    return '<' . $tag . ' class="' . $class . '"' . $attr('itemprop="author"') . '>' . $escaper->escapeHtml($review->getNickname()) . '</' . $tag . '>';
+};
+
+$title = static function ($review, string $tag = 'h4', string $suffix = '') use ($escaper, $attr): string {
+    $t = trim((string)$review->getTitle());
+
+    return $t === '' ? '' : '<' . $tag . ' class="smcr-title"' . $attr('itemprop="name"') . '>' . $escaper->escapeHtml($t . $suffix) . '</' . $tag . '>';
+};
+
+$text = static function ($review, string $class = 'smcr-text', string $tag = 'div') use ($escaper, $attr): string {
+    return '<' . $tag . ' class="' . $class . '"' . $attr('itemprop="description"') . '>' . nl2br($escaper->escapeHtml($review->getDetail())) . '</' . $tag . '>';
+};
+
+$votes = static function ($review) use ($showVotes, $escaper): string {
+    if (!$showVotes) {
+        return '';
+    }
+
+    return '<div class="smcr-help" data-smcr-vote="' . (int)$review->getId() . '"><span>' . $escaper->escapeHtml(__('Was this helpful?')) . '</span> '
+        . '<button type="button" data-value="1" aria-pressed="false">' . $escaper->escapeHtml(__('Yes')) . ' (<b>' . (int)$review->getData('smc_yes') . '</b>)</button>'
+        . ' <span aria-hidden="true">·</span> '
+        . '<button type="button" data-value="-1" aria-pressed="false">' . $escaper->escapeHtml(__('No')) . ' (<b>' . (int)$review->getData('smc_no') . '</b>)</button></div>';
+};
+
+/** The shop reply text ('' when none or replies are off). */
+$replyText = static fn($review): string => $showReply ? trim((string)$review->getData('smc_reply')) : '';
+
+$replyDate = static function ($review) use ($block, $escaper): string {
+    return $review->getData('smc_reply_at')
+        ? '<span class="smcr-date">' . $escaper->escapeHtml($block->formatDate($review->getData('smc_reply_at'), \IntlDateFormatter::SHORT)) . '</span>' : '';
+};
+
+$reply = static function ($review) use ($replyText, $replyDate, $replyLabel, $escaper): string {
+    $r = $replyText($review);
+
+    return $r === '' ? '' : '<div class="smcr-reply"><div class="smcr-reply-head"><b>' . $escaper->escapeHtml($replyLabel) . '</b>' . $replyDate($review)
+        . '</div><p>' . nl2br($escaper->escapeHtml($r)) . '</p></div>';
+};
+
+/** Count and sort control (the sort URLs keep the list filters). */
+$toolbar = static function (string $extra = '') use ($viewModel, $block, $escaper, $total): string {
+    $html = '<div class="smcr-toolbar"><span class="smcr-total">' . $escaper->escapeHtml($viewModel::countLabel($total)) . '</span>' . $extra;
+    if ($viewModel->showSort() && $total > 1) {
+        $current = $viewModel->currentSort();
+        $html .= '<label class="smcr-sort"><span>' . $escaper->escapeHtml(__('Sort by')) . '</span><select>';
+        foreach ($viewModel->sortOptions((int)$block->getProductId()) as $code => [$label, $url]) {
+            $html .= '<option value="' . $escaper->escapeUrl($url) . '"' . ($code === $current ? ' selected' : '') . '>' . $escaper->escapeHtml($label) . '</option>';
+        }
+        $html .= '</select></label>';
+    }
+
+    return $html . '</div>';
+};
+
+/** Magento's numbered pages, only when there are more reviews than fit on one page. */
+$pager = static function () use ($viewModel, $block, $total): string {
+    return $viewModel->showPager($total) ? '<div class="toolbar review-toolbar smcr-pager">' . $block->getChildHtml('toolbar') . '</div>' : '';
+};
+
+/** "More reviews": the next page of the same list (same sort, filters and page size), appended by reviews.js. */
+$more = static function () use ($viewModel, $block, $escaper, $total): string {
+    $toolbar = $block->getChildBlock('toolbar');
+    if (!$viewModel->showPager($total) || !$toolbar || $toolbar->isLastPage()) {
+        return '';
+    }
+
+    return '<button type="button" class="smcr-more" data-smcr-more="' . $escaper->escapeHtmlAttr(html_entity_decode((string)$toolbar->getNextPageUrl())) . '">'
+        . $escaper->escapeHtml(__('More reviews')) . '</button>';
+};

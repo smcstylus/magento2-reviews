@@ -1,0 +1,66 @@
+/**
+ * SMCstylus_Reviews – theme 4 "Timeline": a strip of figures, the form in steps, the reviews on a time line.
+ */
+.smcr-t4 { margin-top: 10px; }
+.smcr-t4 .smcr-ghost { background: transparent; color: var(--smcr-button); }
+.smcr-t4 .smcr-ghost:hover, .smcr-t4 .smcr-ghost.on { background: var(--smcr-button); color: var(--smcr-button-text); }
+.smcr-t4 .smcr-top { margin: 0 0 14px; }
+
+/* strip */
+.smcr-t4 .smcr-strip { display: flex; flex-wrap: wrap; border: 1px solid var(--smcr-line); border-radius: 6px; margin: 0 0 22px; overflow: hidden; }
+.smcr-t4 .smcr-strip > div { flex: 1 1 140px; padding: 14px 18px; border-right: 1px solid var(--smcr-line); border-bottom: 1px solid var(--smcr-line); margin-bottom: -1px; }
+.smcr-t4 .smcr-k { font: 500 28px/1.1 var(--smcr-head); }
+.smcr-t4 .smcr-k .smcr-stars { font-size: 18px; }
+.smcr-t4 .smcr-lb { font-size: 12px; color: var(--smcr-muted); }
+.smcr-t4 .smcr-strip .smcr-cta { display: grid; place-items: center; background: var(--smcr-soft); }
+.smcr-t4 .smcr-strip-none { flex-grow: 3; }
+.smcr-t4 .smcr-strip-none .smcr-none { margin: 0; }
+
+/* timeline */
+.smcr-t4 .smcr-tl { margin: 0 0 0 8px; padding: 0 0 0 28px; border-left: 2px solid var(--smcr-line); }
+.smcr-t4 .smcr-ev { position: relative; padding: 0 0 28px; }
+.smcr-t4 .smcr-ev::before {
+    content: ""; position: absolute; left: -37px; top: 4px; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%;
+    background: #fff; border: 3px solid var(--smcr-star);
+}
+.smcr-t4 .smcr-ev.smcr-low::before { border-color: #aaa; }
+.smcr-t4 .smcr-when { display: block; font: 500 12px var(--smcr-head); text-transform: uppercase; letter-spacing: .1em; color: var(--smcr-accent); }
+.smcr-t4 .smcr-hd { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin-top: 2px; }
+.smcr-t4 .smcr-hd .smcr-stars { font-size: 16px; }
+.smcr-t4 .smcr-title { font: 500 17px var(--smcr-head); margin: 0; }
+.smcr-t4 .smcr-text { margin-top: 8px; }
+.smcr-t4 .smcr-by { font-size: 13px; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+
+/* form in steps */
+.smcr-t4 .smcr-stepper { border: 1px solid var(--smcr-line); border-radius: 6px; padding: 20px; margin: 0 0 26px; }
+.smcr-t4 #product-review-container + .smcr-form .smcr-stepper { margin: 26px 0 0; }
+.smcr-t4 .smcr-shead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.smcr-t4 .smcr-prog { font: 500 12px var(--smcr-head); text-transform: uppercase; color: var(--smcr-accent); letter-spacing: .06em; }
+.smcr-t4 .smcr-steps { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: smcr-s; }
+.smcr-t4 .smcr-step { position: relative; margin: 0 0 0 15px; padding: 0 0 20px 30px; border-left: 2px solid var(--smcr-line); }
+.smcr-t4 .smcr-step:last-child { border-left-color: transparent; padding-bottom: 0; }
+.smcr-t4 .smcr-step::before {
+    counter-increment: smcr-s; content: counter(smcr-s); position: absolute; left: -16px; top: 0; width: 30px; height: 30px; border-radius: 50%;
+    background: #fff; color: #999; box-shadow: inset 0 0 0 2px #ccc; display: grid; place-items: center; font: 500 14px var(--smcr-head);
+}
+.smcr-t4 .smcr-step.done::before { content: "\2713"; background: var(--smcr-ok); color: #fff; box-shadow: none; }
+.smcr-t4 .smcr-step.done { border-left-color: var(--smcr-ok); }
+.smcr-t4 .smcr-step.cur::before { background: #111; color: #fff; box-shadow: none; }
+.smcr-t4 .smcr-sh { font: 500 14px var(--smcr-head); text-transform: uppercase; margin: 4px 0 10px; min-height: 22px; }
+.smcr-t4 .smcr-stepping .smcr-step:not(.cur) .smcr-step-body { display: none; }
+.smcr-t4 .smcr-stepping .smcr-step:not(.cur) .smcr-sh { color: var(--smcr-muted); }
+.smcr-t4 .smcr-steps .review-field-ratings { margin: 0; }
+.smcr-t4 .smcr-nav { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.smcr-t4 .smcr-nav--last { margin-top: 8px; }
+.smcr-t4 .smcr-stepper:not(.smcr-stepping) .smcr-nav { display: none; }
+.smcr-t4 .smcr-nav .smcr-next { margin: 0; }
+.smcr.smcr-t4 .smcr-back {
+    background: none; border: 0; box-shadow: none; padding: 2px; height: auto; min-height: 0; color: var(--smcr-muted); font: inherit; font-size: 13px;
+    text-decoration: underline; text-transform: none; cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .smcr-t4 .smcr-stepper { padding: 16px; }
+    .smcr-t4 .smcr-tl { padding-left: 22px; }
+    .smcr-t4 .smcr-ev::before { left: -31px; }
+}

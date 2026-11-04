@@ -1,0 +1,42 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 6 "Compact", Reviews tab: one bar with the average, the count, the distribution of the
+ * ratings as one coloured bar with its legend and "Write a review"; the inline form; the reviews as dense rows.
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_tab.phtml');
+$legend = [];
+for ($s = 5; $s >= 1; $s--) {
+    $legend[] = $s . '★ ' . (int)$sum['stars'][$s];
+}
+?>
+<div class="smcr smcr-t6<?= $total ? '' : ' smcr--empty' ?>">
+    <?php if ($showSummary): ?>
+        <div class="smcr-cbar">
+            <?php if ($total): ?>
+                <span class="smcr-k"><span class="smcr-star1" aria-hidden="true">★</span> <?= $escaper->escapeHtml($viewModel->average($sum['average'])) ?></span>
+                <span><?= $escaper->escapeHtml(__('of 5')) ?> · <?= $escaper->escapeHtml($viewModel::countLabel($total)) ?></span>
+                <?php if ($sum['voted']): ?>
+                    <span class="smcr-dist" role="img" aria-label="<?= $escaper->escapeHtmlAttr(__('Ratings: %1', implode(', ', $legend))) ?>">
+                        <?php for ($s = 5; $s >= 1; $s--): ?>
+                            <?php if ($sum['stars'][$s]): ?><span class="smcr-seg smcr-s<?= (int)$s ?> smcr-w<?= (int)$viewModel::step($sum['stars'][$s] / $sum['voted'] * 100) ?>"></span><?php endif; ?>
+                        <?php endfor; ?>
+                    </span>
+                    <span class="smcr-leg" aria-hidden="true"><?= $escaper->escapeHtml(implode(' · ', $legend)) ?></span>
+                <?php endif; ?>
+            <?php else: ?>
+                <?= /* @noEscape */ $none ?>
+            <?php endif; ?>
+            <?= /* @noEscape */ $write() ?>
+        </div>
+    <?php else: ?>
+        <div class="smcr-top"><?= /* @noEscape */ $write() ?></div>
+    <?php endif; ?>
+    <?= /* @noEscape */ $formBelow ? '' : $form() ?>
+    <?= /* @noEscape */ $list ?>
+    <?= /* @noEscape */ $formBelow ? $form() : '' ?>
+</div>
+<?= /* @noEscape */ $rest ?>
+<?= /* @noEscape */ $init('.smcr-t6') ?>

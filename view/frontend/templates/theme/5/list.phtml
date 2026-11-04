@@ -1,0 +1,27 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 5 "Editorial", review list: count and sort, then the reviews as short articles on two
+ * columns (stars and date, serif title and text, "— author", votes, shop reply); "More reviews".
+ *
+ * @var \SMCstylus\Reviews\Block\ListView $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_list.phtml');
+?>
+<?php if (count($items)): ?>
+    <div class="block review-list smcr-list" id="customer-reviews">
+        <?= /* @noEscape */ $toolbar() ?>
+        <ol class="smcr-items smcr-cols" data-smcr-items>
+            <?php foreach ($items as $review): ?>
+                <li class="smcr-item smcr-art"<?= /* @noEscape */ $itemAttr($review) ?>>
+                    <div class="smcr-kick"><?= /* @noEscape */ $stars($review) . $date($review, \IntlDateFormatter::LONG) ?></div>
+                    <?= /* @noEscape */ $title($review) . $text($review) ?>
+                    <div class="smcr-by">— <?= /* @noEscape */ $who($review, 'span') . ' ' . $badge($review) ?></div>
+                    <?= /* @noEscape */ $photos($review) ?>
+                    <?= /* @noEscape */ $votes($review) . $reply($review) ?>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+        <?= /* @noEscape */ $more() ?>
+    </div>
+<?php endif; ?>

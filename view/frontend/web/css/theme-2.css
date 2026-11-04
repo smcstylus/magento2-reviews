@@ -1,0 +1,45 @@
+/**
+ * SMCstylus_Reviews – theme 2 "Card with initial": summary card with the average in a circle, the form as a card,
+ * one card per review with the author's initial.
+ */
+.smcr-t2 { margin-top: 10px; }
+.smcr-t2 .smcr-card { border: 1px solid var(--smcr-line); border-radius: 8px; padding: 20px; margin: 0 0 14px; background: #fff; }
+.smcr-t2 .smcr-ghost { background: transparent; color: var(--smcr-button); }
+.smcr-t2 .smcr-ghost:hover, .smcr-t2 .smcr-ghost.on { background: var(--smcr-button); color: var(--smcr-button-text); }
+.smcr-t2 .smcr-top { margin: 0 0 14px; }
+
+/* summary */
+.smcr-t2 .smcr-sumcard { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px 28px; align-items: center; background: var(--smcr-soft); border-color: transparent; }
+.smcr-t2 .smcr-bigav {
+    width: 92px; height: 92px; border-radius: 50%; background: var(--smcr-accent); color: #fff; display: grid; place-content: center; text-align: center;
+    font: 500 34px/1 var(--smcr-head);
+}
+.smcr-t2 .smcr-bigav small { display: block; font-size: 11px; letter-spacing: .06em; opacity: .85; margin-top: 4px; text-transform: uppercase; }
+.smcr-t2 .smcr-bigav--none { background: #fff; color: var(--smcr-accent); box-shadow: inset 0 0 0 2px var(--smcr-accent); }
+.smcr-t2 .smcr-count { color: var(--smcr-muted); font-size: 12px; margin-top: 4px; }
+.smcr-t2 .smcr-sumcard .smcr-bars { max-width: 360px; margin: 8px 0 0; }
+.smcr-t2 .smcr-none { margin: 0; }
+
+/* review cards */
+.smcr-t2 .smcr-card-top, .smcr-t2 .smcr-fcard-top { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.smcr-t2 .smcr-card-who { flex: 1; min-width: 120px; }
+.smcr-t2 .smcr-card-who .smcr-who { display: block; }
+.smcr-t2 .smcr-card .smcr-stars { font-size: 16px; }
+.smcr-t2 .smcr-title { font: 500 17px var(--smcr-head); margin: 14px 0 0; }
+.smcr-t2 .smcr-text { margin-top: 8px; }
+
+/* form card */
+.smcr-t2 .smcr-formcard { border: 2px solid var(--smcr-accent); box-shadow: 0 6px 18px rgba(140, 106, 79, .12); }
+.smcr-t2 .smcr-fcard-top { margin: 0 0 16px; padding: 0 0 14px; border-bottom: 1px solid var(--smcr-line); }
+.smcr-t2 .smcr-fcard-who { flex: 1; min-width: 160px; }
+.smcr-t2 .smcr-fcard-who .smcr-for { margin: 0; }
+.smcr-t2 .smcr-av--q { background: #fff; color: var(--smcr-accent); box-shadow: inset 0 0 0 2px var(--smcr-accent); }
+.smcr-t2 .smcr-fcard-top .review-field-ratings { margin: 0; }
+.smcr-t2 .smcr-fcard-top #input-message-box:empty { display: none; }
+
+@media (max-width: 767px) {
+    .smcr-t2 .smcr-sumcard { grid-template-columns: auto minmax(0, 1fr); }
+    .smcr-t2 .smcr-sumcard > .smcr-write { grid-column: 1 / -1; justify-self: start; }
+    .smcr-t2 .smcr-bigav { width: 76px; height: 76px; font-size: 28px; }
+    .smcr-t2 .smcr-card { padding: 16px; }
+}

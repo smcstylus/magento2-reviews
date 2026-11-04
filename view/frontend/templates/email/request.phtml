@@ -1,0 +1,50 @@
+<?php
+/**
+ * SMCstylus_Reviews – Product cards of the review request email: picture, name, five star links (each opens the
+ * review form with that many stars chosen) and a "Write a review" button. Inline styles and tables only, for Gmail
+ * and Outlook.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+//phpcs:disable Generic.Files.LineLength
+$products = (array)$block->getData('products');
+$words = [1 => 'Poor', 2 => 'Fair', 3 => 'Good', 4 => 'Very good', 5 => 'Excellent'];
+$font = 'font-family: Arial, Helvetica, sans-serif;';
+?>
+<?php if ($products): ?>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse; margin: 18px 0;">
+    <?php foreach ($products as $p): ?>
+    <tr>
+        <td style="padding: 16px 0; border-top: 1px solid #e8e2da;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse: collapse;">
+                <tr>
+                    <td width="96" valign="top" style="width: 96px; padding: 0 16px 0 0;">
+                        <a href="<?= $escaper->escapeUrl($p['url']) ?>"><img src="<?= $escaper->escapeUrl($p['image']) ?>" width="96" height="96" alt="<?= $escaper->escapeHtmlAttr($p['name']) ?>" style="display: block; width: 96px; height: 96px; border: 1px solid #e8e2da; border-radius: 6px;"/></a>
+                    </td>
+                    <td valign="top" style="<?= $font ?> font-size: 14px; line-height: 1.4; color: #333333;">
+                        <a href="<?= $escaper->escapeUrl($p['url']) ?>" style="<?= $font ?> font-size: 15px; font-weight: bold; color: #333333; text-decoration: none;"><?= $escaper->escapeHtml($p['name']) ?></a>
+                        <div style="<?= $font ?> margin: 6px 0 0; font-size: 12px; color: #777777;"><?= $escaper->escapeHtml(__('Click a star to rate it')) ?></div>
+                        <div style="margin: 2px 0 0; line-height: 34px;">
+                            <?php foreach ($p['stars'] as $n => $starUrl): ?><a href="<?= $escaper->escapeUrl($starUrl) ?>" title="<?= $escaper->escapeHtmlAttr(__('%1 of 5: %2', (int)$n, __($words[(int)$n] ?? ''))) ?>" style="font-family: Arial, 'Segoe UI Symbol', sans-serif; font-size: 30px; line-height: 34px; color: #f5a623; text-decoration: none; padding: 0 3px 0 0;">&#9733;</a><?php endforeach; ?>
+                        </div>
+                        <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse: separate; margin: 8px 0 0;">
+                            <tr>
+                                <td bgcolor="#8c6a4f" style="background: #8c6a4f; border-radius: 4px;">
+                                    <a href="<?= $escaper->escapeUrl($p['url']) ?>" style="<?= $font ?> display: inline-block; padding: 9px 18px; font-size: 14px; font-weight: bold; color: #ffffff; text-decoration: none; border-radius: 4px;"><?= $escaper->escapeHtml(__('Write a review')) ?></a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <?php endforeach; ?>
+</table>
+<?php endif; ?>

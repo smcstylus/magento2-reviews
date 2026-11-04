@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – Admin dependency injection.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Review\Block\Adminhtml\Edit\Form">
+        <plugin name="smcstylus_reviews_reply_fieldset" type="SMCstylus\Reviews\Plugin\Adminhtml\ReviewFormPlugin"/>
+    </type>
+</config>

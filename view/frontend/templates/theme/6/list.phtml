@@ -1,0 +1,34 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 6 "Compact", review list: count and sort, then dense rows like a table (rating and
+ * date · title and text with the shop reply · author, "Verified buyer" and votes); Magento's numbered pages.
+ *
+ * @var \SMCstylus\Reviews\Block\ListView $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_list.phtml');
+?>
+<?php if (count($items)): ?>
+    <div class="block review-list smcr-list" id="customer-reviews">
+        <?= /* @noEscape */ $toolbar() ?>
+        <div class="smcr-tbl">
+            <div class="smcr-trow smcr-thead" aria-hidden="true">
+                <div><?= $escaper->escapeHtml(__('Rating · date')) ?></div><div><?= $escaper->escapeHtml(__('Review')) ?></div><div><?= $escaper->escapeHtml(__('Author')) ?></div>
+            </div>
+            <ol class="smcr-items" data-smcr-items>
+                <?php foreach ($items as $review): ?>
+                    <li class="smcr-item smcr-trow"<?= /* @noEscape */ $itemAttr($review) ?>>
+                        <div class="smcr-c1"><?= /* @noEscape */ $stars($review) . $date($review) ?></div>
+                        <div>
+                            <?= /* @noEscape */ $title($review, 'h4', '.') . ' ' . $text($review, 'smcr-text', 'p') ?>
+                            <?= /* @noEscape */ $photos($review, 'sm') ?>
+                            <?= /* @noEscape */ $reply($review) ?>
+                        </div>
+                        <div><?= /* @noEscape */ $who($review, 'span', 'smcr-who') . $badge($review) . $votes($review) ?></div>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+        </div>
+        <?= /* @noEscape */ $pager() ?>
+    </div>
+<?php endif; ?>

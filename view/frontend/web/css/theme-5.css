@@ -1,0 +1,58 @@
+/**
+ * SMCstylus_Reviews – theme 5 "Editorial": a magazine page with serif type, a pull quote, two columns and an
+ * underline-only form.
+ */
+.smcr-t5 { --smcr-serif: Georgia, "Times New Roman", serif; margin-top: 10px; }
+.smcr-t5 .smcr-ghost { background: transparent; color: var(--smcr-button); }
+.smcr-t5 .smcr-ghost:hover, .smcr-t5 .smcr-ghost.on { background: var(--smcr-button); color: var(--smcr-button-text); }
+.smcr-t5 .smcr-top { margin: 0 0 14px; }
+
+/* head */
+.smcr-t5 .smcr-ehead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px 32px; align-items: end; border-bottom: 3px double var(--smcr-ink); padding-bottom: 18px; margin-bottom: 8px; }
+.smcr-t5.smcr--empty .smcr-ehead { grid-template-columns: minmax(0, 1fr); }
+.smcr-t5 .smcr-big { font: 400 104px/.85 var(--smcr-serif); letter-spacing: -.02em; white-space: nowrap; }
+.smcr-t5 .smcr-big small { font-size: 26px; color: var(--smcr-muted); letter-spacing: 0; }
+.smcr-t5 .smcr-kicker { font: 500 12px var(--smcr-head); text-transform: uppercase; letter-spacing: .16em; color: var(--smcr-accent); }
+.smcr-t5 .smcr-dek { font: italic 19px/1.45 var(--smcr-serif); margin: 6px 0 12px; }
+.smcr-t5 .smcr-line { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+
+/* pull quote */
+.smcr-t5 .smcr-pull { margin: 0 0 26px; padding: 18px 0 26px; text-align: center; border-bottom: 1px solid var(--smcr-line); }
+.smcr-t5 .smcr-pull blockquote { margin: 0 auto; padding: 0; border: 0; max-width: 780px; font: italic 27px/1.4 var(--smcr-serif); color: var(--smcr-ink); background: none; }
+.smcr-t5 .smcr-pull blockquote::before { content: "\201C"; display: block; font: 400 90px/.7 var(--smcr-serif); color: var(--smcr-accent); margin-top: 26px; }
+.smcr-t5 .smcr-pull figcaption { margin-top: 14px; font: 500 12px var(--smcr-head); text-transform: uppercase; letter-spacing: .12em; color: #555; }
+.smcr-t5 .smcr-pull .smcr-vb { letter-spacing: 0; text-transform: none; }
+
+/* articles */
+.smcr-t5 .smcr-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 44px; }
+.smcr-t5 .smcr-art { padding: 18px 0 22px; border-top: 1px solid var(--smcr-line); }
+.smcr-t5 .smcr-art:nth-child(-n+2) { border-top: 0; }
+.smcr-t5 .smcr-kick { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.smcr-t5 .smcr-title { font: 400 23px/1.25 var(--smcr-serif); margin: 8px 0 0; }
+.smcr-t5 .smcr-art .smcr-text { font: 16px/1.65 var(--smcr-serif); color: #333; margin-top: 8px; }
+.smcr-t5 .smcr-by { margin-top: 10px; font: 500 12px var(--smcr-head); text-transform: uppercase; letter-spacing: .1em; color: #555; }
+.smcr-t5 .smcr-by .smcr-vb { letter-spacing: 0; text-transform: none; }
+.smcr-t5 .smcr-reply { font-family: var(--smcr-serif); background: none; border-left-width: 2px; padding: 4px 0 4px 16px; }
+
+/* form */
+.smcr-t5 .smcr-uform { max-width: 660px; margin: 26px auto; padding: 30px 28px; background: var(--smcr-soft); text-align: center; }
+.smcr-t5 .smcr-uform .smcr-fh { font: 400 30px/1.2 var(--smcr-serif); text-transform: none; letter-spacing: 0; }
+.smcr-t5 .smcr-uform .review-field-rating { justify-content: center; }
+.smcr-t5 .smcr-uform .field:not(.review-field-rating) { text-align: left; }
+.smcr-t5 .smcr-uform .smcr-g2 { gap: 0 28px; }
+.smcr-t5 .smcr-uform .field > .label { font: 500 11px var(--smcr-head); letter-spacing: .14em; text-transform: uppercase; color: #555; margin: 0; }
+.smcr-t5 .smcr-uform input.input-text, .smcr-t5 .smcr-uform textarea {
+    border: 0; border-bottom: 1px solid #999; border-radius: 0; background: transparent; box-shadow: none; padding: 8px 0; height: auto; font: 17px/1.5 var(--smcr-serif);
+}
+.smcr-t5 .smcr-uform textarea { background-image: repeating-linear-gradient(transparent 0 calc(1.5em + 7px), #ddd calc(1.5em + 7px) calc(1.5em + 8px)); }
+.smcr-t5 .smcr-uform input.input-text:focus, .smcr-t5 .smcr-uform textarea:focus { outline: 0; border-bottom: 2px solid #111; }
+.smcr-t5 .smcr-uform .actions-primary { justify-content: center; }
+
+@media (max-width: 767px) {
+    .smcr-t5 .smcr-cols { grid-template-columns: minmax(0, 1fr); }
+    .smcr-t5 .smcr-art:nth-child(2) { border-top: 1px solid var(--smcr-line); }
+    .smcr-t5 .smcr-ehead { grid-template-columns: minmax(0, 1fr); }
+    .smcr-t5 .smcr-big { font-size: 76px; }
+    .smcr-t5 .smcr-pull blockquote { font-size: 21px; }
+    .smcr-t5 .smcr-uform { padding: 22px 16px; }
+}

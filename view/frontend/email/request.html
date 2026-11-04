@@ -1,0 +1,16 @@
+<!--@subject {{trans "How do you like your order?"}} @-->
+<!--@vars {
+"var customer_name":"Customer first name",
+"var order_number":"Order number",
+"var optout_url":"Unsubscribe link",
+"layout handle=\"smcstylus_reviews_email_request\" products=$products area=\"frontend\"":"Products with stars and a review button"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{if customer_name}}{{trans "Hello %customer_name," customer_name=$customer_name}}{{else}}{{trans "Hello,"}}{{/if}}</p>
+<p>{{trans "Thank you for your order %order_number. We hope you are happy with it. Would you tell other customers what you think? Click the stars: it takes a minute." order_number=$order_number}}</p>
+{{layout handle="smcstylus_reviews_email_request" products=$products area="frontend"}}
+<p>{{trans "Thank you for your help!"}}</p>
+<p style="font-size: 11px; line-height: 1.5; color: #888888; margin-top: 18px;">{{trans "You get this email because you ordered from our shop; we send it only once per order."}} <a href="{{var optout_url}}" style="color: #888888; text-decoration: underline;">{{trans "Do not send me review requests any more"}}</a></p>
+
+{{template config_path="design/email/footer_template"}}

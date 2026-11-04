@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – Email templates.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <template id="smc_reviews_reply_email_template" label="SMCstylus Reviews: shop reply to a review" file="reply.html" type="html" module="SMCstylus_Reviews" area="frontend"/>
+    <template id="smc_reviews_request_email_template" label="SMCstylus Reviews: review request after delivery" file="request.html" type="html" module="SMCstylus_Reviews" area="frontend"/>
+</config>

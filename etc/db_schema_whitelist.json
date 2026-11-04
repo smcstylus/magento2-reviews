@@ -1,0 +1,69 @@
+{
+    "smcstylus_review": {
+        "column": {
+            "review_id": true,
+            "reply": true,
+            "reply_at": true,
+            "reply_admin_user": true,
+            "reply_notified_at": true,
+            "verified": true,
+            "helpful_yes": true,
+            "helpful_no": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_REVIEW_REVIEW_ID_REVIEW_REVIEW_ID": true
+        }
+    },
+    "smcstylus_review_photo": {
+        "column": {
+            "photo_id": true,
+            "review_id": true,
+            "file": true,
+            "width": true,
+            "height": true,
+            "sort": true,
+            "created_at": true
+        },
+        "index": {
+            "SMCSTYLUS_REVIEW_PHOTO_REVIEW_ID": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_REVIEW_PHOTO_REVIEW_ID_REVIEW_REVIEW_ID": true
+        }
+    },
+    "smcstylus_review_vote": {
+        "column": {
+            "review_id": true,
+            "voter": true,
+            "value": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "SMCSTYLUS_REVIEW_VOTE_REVIEW_ID_REVIEW_REVIEW_ID": true
+        }
+    },
+    "smcstylus_review_request": {
+        "column": {
+            "order_id": true,
+            "store_id": true,
+            "sent_at": true,
+            "status": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    },
+    "smcstylus_review_optout": {
+        "column": {
+            "email_hash": true,
+            "store_id": true,
+            "created_at": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}

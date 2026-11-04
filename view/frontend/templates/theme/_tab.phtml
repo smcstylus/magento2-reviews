@@ -1,0 +1,70 @@
+<?php
+/**
+ * SMCstylus_Reviews – Pieces of the Reviews tab shared by themes 2-10 (included by theme/<n>/tab.phtml).
+ *
+ * Defines: $viewModel, $productId, $sum, $total, $formOpen, $showSummary, $formBelow, $write(), $form(), $list, $none, $rest,
+ * $init(), $avgStars(), $bars().
+ * The form wrapper .smcr-form (id smcr-form) is shown and hidden by reviews.js through the .smcr-write buttons.
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+//phpcs:disable Generic.Files.LineLength
+/** @var \SMCstylus\Reviews\ViewModel\Reviews $viewModel */
+$viewModel = $block->getData('view_model');
+$productId = (int)$block->getProductId();
+$sum = $viewModel->summary($productId);
+$total = $sum['total'];
+$formOpen = $viewModel->formOpen($total);
+$showSummary = $viewModel->showSummary();
+$formBelow = $viewModel->formBelow();
+$formBlock = $block->getChildBlock('review_form');
+
+/** A "Write a review" toggle; every one controls the same form. */
+$write = static function (string $class = '', string $label = '') use ($escaper, $formOpen): string {
+    return '<button type="button" class="smcr-write' . ($class !== '' ? ' ' . $class : '') . ($formOpen ? ' on' : '') . '" aria-controls="smcr-form" aria-expanded="'
+        . ($formOpen ? 'true' : 'false') . '">' . $escaper->escapeHtml($label !== '' ? $label : __('Write a review')) . '</button>';
+};
+
+/** The theme's form inside the toggled wrapper. */
+$form = static function (string $class = '', string $attributes = '') use ($block, $formOpen): string {
+    return '<div class="smcr-form' . ($class !== '' ? ' ' . $class : '') . '" id="smcr-form"' . $attributes . ($formOpen ? '' : ' hidden') . '>'
+        . $block->getChildHtml('review_form') . '</div>';
+};
+
+$list = '<div id="product-review-container" data-role="product-review"></div>';
+$none = '<p class="smcr-none">' . $escaper->escapeHtml(__('This product has no reviews yet. Be the first to say what you think.')) . '</p>';
+
+$rest = '';
+foreach ($block->getChildNames() as $child) {
+    if (!$formBlock || $child !== $formBlock->getNameInLayout()) {
+        $rest .= $block->getLayout()->renderElement($child);
+    }
+}
+
+/** process-reviews loads the list; reviews.js runs on the theme's root element. */
+$init = static function (string $selector) use ($block, $escaper, $viewModel): string {
+    return '<script type="text/x-magento-init">{"*": {"Magento_Review/js/process-reviews": {"productReviewUrl": "'
+        . $escaper->escapeJs($block->getProductReviewUrl()) . '", "reviewsTabSelector": "#tab-label-reviews"}}, "'
+        . $selector . '": {"SMCstylus_Reviews/js/reviews": '
+        . json_encode($viewModel->jsConfig(), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) . '}}</script>';
+};
+
+/** The average as stars ($size: '' or 'big'). */
+$avgStars = static function (string $size = '') use ($sum, $viewModel, $escaper): string {
+    return '<span class="smcr-stars' . ($size !== '' ? ' smcr-stars--' . $size : '') . ' smcr-w' . (int)$viewModel::step($sum['average'] * 20)
+        . '" role="img" aria-label="' . $escaper->escapeHtmlAttr(__('%1 of 5 stars', $viewModel->average($sum['average']))) . '"><span></span></span>';
+};
+
+/** Number of reviews per star, 5 to 1. */
+$bars = static function () use ($sum, $viewModel): string {
+    if (!$sum['voted']) {
+        return '';
+    }
+    $html = '<ul class="smcr-bars">';
+    for ($s = 5; $s >= 1; $s--) {
+        $html .= '<li><span>' . $s . ' ★</span><i class="smcr-w' . (int)$viewModel::step($sum['stars'][$s] / $sum['voted'] * 100) . '"><b></b></i><span>' . (int)$sum['stars'][$s] . '</span></li>';
+    }
+
+    return $html . '</ul>';
+};

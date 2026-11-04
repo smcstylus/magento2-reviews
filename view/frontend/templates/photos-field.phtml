@@ -1,0 +1,42 @@
+<?php
+/**
+ * SMCstylus_Reviews – "Add photos" in the review form of every theme (child smcr_photos of the form), only while
+ * photos are on. reviews.js checks the count, size and type in the browser and shows the chosen photos; the server
+ * checks them again (Observer\UploadPhotos). The form posts multipart for it.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \SMCstylus\Reviews\ViewModel\Reviews $viewModel
+ */
+$viewModel = $block->getData('view_model');
+if (!$viewModel->photosEnabled()) {
+    return;
+}
+$rules = $viewModel->uploadRules();
+if (!$rules['types']) {
+    return;
+}
+$typeNames = implode(', ', array_map('strtoupper', $rules['types']));
+$messages = [
+    'count' => (string)__('%1 photos at most: the others were left out.', $rules['max']),
+    'size' => (string)__('Left out, larger than %1 MB:', $rules['mb']),
+    'type' => (string)__('Left out, not a %1 photo:', $typeNames),
+    'remove' => (string)__('Remove photo %1'),
+    'preview' => (string)__('Photo %1 you chose'),
+];
+?>
+<div class="field smcr-addph-field">
+    <label class="smcr-addph" for="smcr_photos">
+        <input type="file" id="smcr_photos" name="smcr_photos[]" multiple
+               accept="<?= $escaper->escapeHtmlAttr($rules['accept']) ?>"
+               aria-describedby="smcr_photos_note smcr_photos_msg"
+               data-smcr-upload="<?= $escaper->escapeHtmlAttr(json_encode(['max' => $rules['max'], 'bytes' => $rules['bytes'], 'mime' => $rules['mime']] + $messages)) ?>"/>
+        <span class="smcr-plus" aria-hidden="true">+</span>
+        <span>
+            <b><?= $escaper->escapeHtml(__('Add photos')) ?></b>
+            <small id="smcr_photos_note"><?= $escaper->escapeHtml(__('optional · up to %1 photos, %2, at most %3 MB each', $rules['max'], $typeNames, $rules['mb'])) ?></small>
+        </span>
+    </label>
+    <p class="smcr-upmsg" id="smcr_photos_msg" aria-live="polite"></p>
+    <ul class="smcr-previews" data-smcr-previews></ul>
+</div>

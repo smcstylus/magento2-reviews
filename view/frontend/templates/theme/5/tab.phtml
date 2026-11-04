@@ -1,0 +1,45 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 5 "Editorial", Reviews tab: the average in big serif figures with a short line about
+ * the reviews, the most helpful review pulled out as a quote, the reviews on two columns ("More reviews") and the
+ * underline-only form (Form Position "Below the list" matches the approved design, where it closes the page).
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_tab.phtml');
+$top = $total >= 2 ? $viewModel->topReview($productId) : null;
+?>
+<div class="smcr smcr-t5<?= $total ? '' : ' smcr--empty' ?>">
+    <?php if ($showSummary): ?>
+        <div class="smcr-ehead">
+            <?php if ($total): ?>
+                <div class="smcr-big"><?= $escaper->escapeHtml($viewModel->average($sum['average'])) ?><small> / 5</small></div>
+            <?php endif; ?>
+            <div>
+                <div class="smcr-kicker"><?= $escaper->escapeHtml(__('Customer reviews')) ?></div>
+                <p class="smcr-dek"><?= $escaper->escapeHtml($total
+                    ? __('Customers wrote %1 about this product; %2 of them give it 4 or 5 stars.', $viewModel::countLabel($total), $viewModel::good($sum))
+                    : __('This product has no reviews yet. Be the first to say what you think.')) ?></p>
+                <div class="smcr-line"><?= /* @noEscape */ $total ? $avgStars('big') : '' ?><?= /* @noEscape */ $write('smcr-ghost') ?></div>
+            </div>
+        </div>
+        <?php if ($top && trim((string)$top['detail']) !== ''): ?>
+            <figure class="smcr-pull">
+                <blockquote><?= $escaper->escapeHtml($viewModel::cut((string)$top['detail'], 140)) ?></blockquote>
+                <figcaption>
+                    <?= $escaper->escapeHtml(trim((string)$top['nickname'])) ?>
+                    <?php if ($viewModel->showVerified() && (int)$top['verified']): ?> · <span class="smcr-vb"><?= $escaper->escapeHtml(__('Verified buyer')) ?></span><?php endif; ?>
+                    <?php if ($viewModel->showVotes() && (int)$top['helpful'] > 0): ?> · <?= $escaper->escapeHtml(__('the most helpful review (votes: %1)', (int)$top['helpful'])) ?><?php endif; ?>
+                </figcaption>
+            </figure>
+        <?php endif; ?>
+    <?php else: ?>
+        <div class="smcr-top"><?= /* @noEscape */ $write() ?></div>
+    <?php endif; ?>
+    <?= /* @noEscape */ $formBelow ? '' : $form() ?>
+    <?= /* @noEscape */ $list ?>
+    <?= /* @noEscape */ $formBelow ? $form() : '' ?>
+</div>
+<?= /* @noEscape */ $rest ?>
+<?= /* @noEscape */ $init('.smcr-t5') ?>

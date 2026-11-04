@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – Admin menu: SMCstylus Tools > Reviews > Review Emails, Configuration, Help, About.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_Reviews::section" title="Reviews" module="SMCstylus_Reviews"
+             parent="SMCstylus_MainCore::root" sortOrder="380" resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_Reviews::requests" title="Review Emails" module="SMCstylus_Reviews"
+             parent="SMCstylus_Reviews::section" action="smcreviews/requests/index" sortOrder="381"
+             resource="SMCstylus_Reviews::requests"/>
+        <add id="SMCstylus_Reviews::config" title="Configuration" module="SMCstylus_Reviews"
+             parent="SMCstylus_Reviews::section" action="adminhtml/system_config/edit/section/smc_reviews"
+             sortOrder="382" resource="SMCstylus_Reviews::config"/>
+        <add id="SMCstylus_Reviews::help" title="Help" module="SMCstylus_Reviews"
+             parent="SMCstylus_Reviews::section" action="smcreviews/help/index" sortOrder="383"
+             resource="SMCstylus_Reviews::help"/>
+        <add id="SMCstylus_Reviews::about" title="About" module="SMCstylus_Reviews"
+             parent="SMCstylus_Reviews::section" action="smcreviews/about/index" sortOrder="384"
+             resource="SMCstylus_Reviews::about"/>
+    </menu>
+</config>

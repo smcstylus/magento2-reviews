@@ -1,0 +1,24 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 9 "Conversation", review form as a message box: rounded fields, "Add photos" (when on)
+ * and "Send review ➤" at the bottom.
+ *
+ * @var \Magento\Review\Block\Form $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_form.phtml');
+?>
+<div class="block review-add smcr-fx smcr-composer">
+    <?= /* @noEscape */ $heading() ?>
+    <?php if ($allowed): ?>
+        <?= /* @noEscape */ $formStart ?>
+            <?= /* @noEscape */ $rating() ?>
+            <div class="smcr-g2"><?= /* @noEscape */ $field('nickname') . $field('title') ?></div>
+            <?= /* @noEscape */ $field('detail') ?>
+            <div class="smcr-foot"><?= /* @noEscape */ $photos . $actions((string)__('Submit Review') . ' ➤') ?></div>
+            <?= /* @noEscape */ $note ?>
+        <?= /* @noEscape */ $formEnd ?>
+    <?php else: ?>
+        <?= /* @noEscape */ $notLogged ?>
+    <?php endif; ?>
+</div>

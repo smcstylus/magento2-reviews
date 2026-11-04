@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – Events (all areas).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <event name="review_save_after">
+        <observer name="smcstylus_reviews_verified" instance="SMCstylus\Reviews\Observer\ComputeVerified"/>
+    </event>
+    <event name="review_save_commit_after">
+        <observer name="smcstylus_reviews_cleanup" instance="SMCstylus\Reviews\Observer\ReviewCleanup"/>
+    </event>
+    <event name="review_delete_before">
+        <observer name="smcstylus_reviews_cleanup" instance="SMCstylus\Reviews\Observer\ReviewCleanup"/>
+    </event>
+    <event name="review_delete_commit_after">
+        <observer name="smcstylus_reviews_cleanup" instance="SMCstylus\Reviews\Observer\ReviewCleanup"/>
+    </event>
+</config>

@@ -1,0 +1,24 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 8 "Dark", review form: dark fields with a gold outline while typing, gold Submit.
+ *
+ * @var \Magento\Review\Block\Form $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_form.phtml');
+?>
+<div class="block review-add smcr-fx smcr-dform">
+    <?= /* @noEscape */ $heading() ?>
+    <?php if ($allowed): ?>
+        <?= /* @noEscape */ $formStart ?>
+            <?= /* @noEscape */ $rating() ?>
+            <div class="smcr-g2"><?= /* @noEscape */ $field('nickname') . $field('title') ?></div>
+            <?= /* @noEscape */ $field('detail') ?>
+            <?= /* @noEscape */ $photos ?>
+            <?= /* @noEscape */ $actions() ?>
+            <?= /* @noEscape */ $note ?>
+        <?= /* @noEscape */ $formEnd ?>
+    <?php else: ?>
+        <?= /* @noEscape */ $notLogged ?>
+    <?php endif; ?>
+</div>

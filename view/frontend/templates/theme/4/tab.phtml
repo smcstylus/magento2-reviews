@@ -1,0 +1,36 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 4 "Timeline", Reviews tab: a strip of figures (average, reviews, 4-5 stars, verified
+ * buyers, "Write a review"), the step-by-step form and the reviews on a time line ("More reviews").
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_tab.phtml');
+?>
+<div class="smcr smcr-t4<?= $total ? '' : ' smcr--empty' ?>">
+    <?php if ($showSummary): ?>
+        <div class="smcr-strip">
+            <?php if ($total): ?>
+                <div><div class="smcr-k"><?= $escaper->escapeHtml($viewModel->average($sum['average'])) ?> <?= /* @noEscape */ $avgStars() ?></div><div class="smcr-lb"><?= $escaper->escapeHtml(__('average rating')) ?></div></div>
+                <div><div class="smcr-k"><?= (int)$total ?></div><div class="smcr-lb"><?= $escaper->escapeHtml(__('reviews')) ?></div></div>
+                <?php if ($sum['voted']): ?>
+                    <div><div class="smcr-k"><?= $escaper->escapeHtml(__('%1 of %2', $viewModel::good($sum), $sum['voted'])) ?></div><div class="smcr-lb"><?= $escaper->escapeHtml(__('give 4 or 5 stars')) ?></div></div>
+                <?php endif; ?>
+                <?php if ($viewModel->showVerified()): ?>
+                    <div><div class="smcr-k"><?= (int)$sum['verified'] ?></div><div class="smcr-lb"><?= $escaper->escapeHtml(__('verified buyers')) ?></div></div>
+                <?php endif; ?>
+            <?php else: ?>
+                <div class="smcr-strip-none"><?= /* @noEscape */ $none ?></div>
+            <?php endif; ?>
+            <div class="smcr-cta"><?= /* @noEscape */ $write('smcr-ghost') ?></div>
+        </div>
+    <?php else: ?>
+        <div class="smcr-top"><?= /* @noEscape */ $write() ?></div>
+    <?php endif; ?>
+    <?= /* @noEscape */ $formBelow ? '' : $form() ?>
+    <?= /* @noEscape */ $list ?>
+    <?= /* @noEscape */ $formBelow ? $form() : '' ?>
+</div>
+<?= /* @noEscape */ $rest ?>
+<?= /* @noEscape */ $init('.smcr-t4') ?>

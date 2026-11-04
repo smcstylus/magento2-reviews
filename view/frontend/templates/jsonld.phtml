@@ -1,0 +1,14 @@
+<?php
+/**
+ * SMCstylus_Reviews – Rich results, output "own": the product's rating and top reviews as JSON-LD (a data block, not a
+ * script, so the CSP does not apply). Output "theme" uses Block\StructuredData instead.
+ *
+ * @var \Magento\Catalog\Block\Product\View $block
+ * @var \SMCstylus\Reviews\ViewModel\Reviews $viewModel
+ */
+$viewModel = $block->getData('view_model');
+$data = $viewModel->jsonLdOwn() && $block->getProduct() ? $viewModel->jsonLdData($block->getProduct()) : null;
+?>
+<?php if ($data): ?>
+<script type="application/ld+json"><?= /* @noEscape */ json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<?php endif; ?>

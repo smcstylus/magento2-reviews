@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – Product page with the module on (handle added by Observer\AddLayoutHandles): the Reviews tab and the form in the configured theme, plus the rich results.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="reviews.tab" template="SMCstylus_Reviews::theme.phtml">
+            <arguments>
+                <argument name="theme_part" xsi:type="string">tab</argument>
+                <argument name="view_model" xsi:type="object">SMCstylus\Reviews\ViewModel\Reviews</argument>
+            </arguments>
+        </referenceBlock>
+        <referenceBlock name="product.review.form" template="SMCstylus_Reviews::theme.phtml">
+            <arguments>
+                <argument name="theme_part" xsi:type="string">form</argument>
+                <argument name="view_model" xsi:type="object">SMCstylus\Reviews\ViewModel\Reviews</argument>
+            </arguments>
+            <block class="Magento\Framework\View\Element\Template" name="smcstylus.reviews.photos" as="smcr_photos" template="SMCstylus_Reviews::photos-field.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">SMCstylus\Reviews\ViewModel\Reviews</argument>
+                </arguments>
+            </block>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <!-- Output "own": the module's JSON-LD script -->
+            <block class="Magento\Catalog\Block\Product\View" name="smcstylus.reviews.jsonld" template="SMCstylus_Reviews::jsonld.phtml" ifconfig="catalog/review/active">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">SMCstylus\Reviews\ViewModel\Reviews</argument>
+                </arguments>
+            </block>
+            <!-- Output "theme": no script; the theme's Product JSON-LD reads getStructuredData() of this block -->
+            <block class="SMCstylus\Reviews\Block\StructuredData" name="smcstylus.reviews.jsonld.data" ifconfig="catalog/review/active">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">SMCstylus\Reviews\ViewModel\Reviews</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

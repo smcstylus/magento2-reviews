@@ -1,0 +1,79 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – Database Schema.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="smcstylus_review" resource="default" engine="innodb" comment="SMCstylus Reviews - Review extension">
+        <column xsi:type="bigint" name="review_id" unsigned="true" nullable="false" comment="Review ID"/>
+        <column xsi:type="text" name="reply" nullable="true" comment="Shop reply"/>
+        <column xsi:type="timestamp" name="reply_at" nullable="true" comment="Reply written (UTC)"/>
+        <column xsi:type="varchar" name="reply_admin_user" length="255" nullable="true" comment="Who answered"/>
+        <column xsi:type="timestamp" name="reply_notified_at" nullable="true" comment="Author emailed (UTC)"/>
+        <column xsi:type="boolean" name="verified" nullable="false" default="0" comment="Author bought the product"/>
+        <column xsi:type="int" name="helpful_yes" unsigned="true" nullable="false" default="0" comment="Helpful: yes"/>
+        <column xsi:type="int" name="helpful_no" unsigned="true" nullable="false" default="0" comment="Helpful: no"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="review_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_REVIEW_REVIEW_ID_REVIEW_REVIEW_ID" table="smcstylus_review"
+                    column="review_id" referenceTable="review" referenceColumn="review_id" onDelete="CASCADE"/>
+    </table>
+    <!-- Customer photos: JPEG files re-encoded on upload (file = full size, file with "-t" before .jpg = thumbnail) -->
+    <table name="smcstylus_review_photo" resource="default" engine="innodb" comment="SMCstylus Reviews - Photos">
+        <column xsi:type="int" name="photo_id" unsigned="true" nullable="false" identity="true" comment="Photo ID"/>
+        <column xsi:type="bigint" name="review_id" unsigned="true" nullable="false" comment="Review ID"/>
+        <column xsi:type="varchar" name="file" length="255" nullable="false" comment="Relative to pub/media/smcstylus/reviews/"/>
+        <column xsi:type="smallint" name="width" unsigned="true" nullable="false" default="0" comment="Width in pixels"/>
+        <column xsi:type="smallint" name="height" unsigned="true" nullable="false" default="0" comment="Height in pixels"/>
+        <column xsi:type="smallint" name="sort" unsigned="true" nullable="false" default="0" comment="Order"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="photo_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_REVIEW_PHOTO_REVIEW_ID_REVIEW_REVIEW_ID" table="smcstylus_review_photo"
+                    column="review_id" referenceTable="review" referenceColumn="review_id" onDelete="CASCADE"/>
+        <index referenceId="SMCSTYLUS_REVIEW_PHOTO_REVIEW_ID" indexType="btree">
+            <column name="review_id"/>
+        </index>
+    </table>
+    <table name="smcstylus_review_vote" resource="default" engine="innodb" comment="SMCstylus Reviews - Helpful votes">
+        <column xsi:type="bigint" name="review_id" unsigned="true" nullable="false" comment="Review ID"/>
+        <column xsi:type="char" name="voter" length="64" nullable="false" comment="sha256 of the voter cookie id and the store"/>
+        <column xsi:type="smallint" name="value" nullable="false" comment="1 helpful, -1 not helpful"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Voted (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="review_id"/>
+            <column name="voter"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="SMCSTYLUS_REVIEW_VOTE_REVIEW_ID_REVIEW_REVIEW_ID" table="smcstylus_review_vote"
+                    column="review_id" referenceTable="review" referenceColumn="review_id" onDelete="CASCADE"/>
+    </table>
+    <!-- Review request emails: one row per order, whatever happened (sent, failed or why it was skipped) -->
+    <table name="smcstylus_review_request" resource="default" engine="innodb" comment="SMCstylus Reviews - Review request emails">
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="false" comment="Order ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store view"/>
+        <column xsi:type="timestamp" name="sent_at" nullable="true" comment="Sent (UTC)"/>
+        <column xsi:type="varchar" name="status" length="16" nullable="false" default="" comment="sent, failed or why it was skipped"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="order_id"/>
+        </constraint>
+    </table>
+    <!-- Review request emails: addresses that asked for no more of them, per store view (hash only, never the address) -->
+    <table name="smcstylus_review_optout" resource="default" engine="innodb" comment="SMCstylus Reviews - Review email opt-outs">
+        <column xsi:type="char" name="email_hash" length="64" nullable="false" comment="sha256 of the lower-case email"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" comment="Store view"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Opted out (UTC)"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="email_hash"/>
+            <column name="store_id"/>
+        </constraint>
+    </table>
+</schema>

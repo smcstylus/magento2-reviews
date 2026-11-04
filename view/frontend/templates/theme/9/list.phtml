@@ -1,0 +1,43 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 9 "Conversation", review list: count and sort, then each review as a message bubble
+ * (initial, author, stars, date, "Verified buyer", title, text), its votes, and the shop reply as an answer bubble on
+ * the right; "More reviews". A review and its reply are one item.
+ *
+ * @var \SMCstylus\Reviews\Block\ListView $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_list.phtml');
+$shop = $escaper->escapeHtml($viewModel->storeInitial());
+?>
+<?php if (count($items)): ?>
+    <div class="block review-list smcr-list" id="customer-reviews">
+        <?= /* @noEscape */ $toolbar() ?>
+        <ol class="smcr-items smcr-thread" data-smcr-items>
+            <?php foreach ($items as $review): ?>
+                <?php $answer = $replyText($review); ?>
+                <li class="smcr-item"<?= /* @noEscape */ $itemAttr($review) ?>>
+                    <div class="smcr-msg">
+                        <span class="smcr-av" aria-hidden="true"><?= $escaper->escapeHtml($viewModel::initial((string)$review->getNickname())) ?></span>
+                        <div class="smcr-bub">
+                            <div class="smcr-meta"><?= /* @noEscape */ $who($review, 'b') . $stars($review) . $date($review) . $badge($review) ?></div>
+                            <?= /* @noEscape */ $title($review) . $text($review) ?>
+                            <?= /* @noEscape */ $photos($review) ?>
+                        </div>
+                    </div>
+                    <?= /* @noEscape */ $votes($review) ?>
+                    <?php if ($answer !== ''): ?>
+                        <div class="smcr-msg smcr-shop">
+                            <span class="smcr-av" aria-hidden="true"><?= /* @noEscape */ $shop ?></span>
+                            <div class="smcr-bub">
+                                <div class="smcr-meta"><b><?= $escaper->escapeHtml($replyLabel) ?></b><?= /* @noEscape */ $replyDate($review) ?></div>
+                                <p class="smcr-text"><?= /* @noEscape */ nl2br($escaper->escapeHtml($answer)) ?></p>
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+        <?= /* @noEscape */ $more() ?>
+    </div>
+<?php endif; ?>

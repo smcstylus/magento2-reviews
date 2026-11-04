@@ -1,0 +1,135 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – Widget "SMCstylus Reviews" (Content > Widgets, or Insert Widget in a page or block).
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="smcstylus_reviews" class="SMCstylus\Reviews\Block\Widget\Reviews" is_email_compatible="false">
+        <label translate="true">SMCstylus Reviews</label>
+        <description translate="true">Approved reviews of one product, the latest of the shop or chosen reviews, as a grid, a carousel, a home strip or a sidebar list</description>
+        <parameters>
+            <parameter name="title" xsi:type="text" visible="true" required="false" sort_order="10">
+                <label translate="true">Title</label>
+            </parameter>
+            <parameter name="source" xsi:type="select" visible="true" required="true" sort_order="20">
+                <label translate="true">Source</label>
+                <options>
+                    <option name="latest" value="latest" selected="true">
+                        <label translate="true">The latest reviews of the shop</label>
+                    </option>
+                    <option name="product" value="product">
+                        <label translate="true">The reviews of one product</label>
+                    </option>
+                    <option name="ids" value="ids">
+                        <label translate="true">Chosen reviews (by ID)</label>
+                    </option>
+                </options>
+            </parameter>
+            <parameter name="sku" xsi:type="text" visible="true" required="false" sort_order="30">
+                <label translate="true">Product SKU</label>
+                <description translate="true">Or choose the product below. Both empty: the product of the page (on a product page).</description>
+                <depends>
+                    <parameter name="source" value="product"/>
+                </depends>
+            </parameter>
+            <parameter name="product_id" xsi:type="block" visible="true" required="false" sort_order="35">
+                <label translate="true">Product</label>
+                <depends>
+                    <parameter name="source" value="product"/>
+                </depends>
+                <block class="Magento\Catalog\Block\Adminhtml\Product\Widget\Chooser">
+                    <data>
+                        <item name="button" xsi:type="array">
+                            <item name="open" xsi:type="string" translate="true">Select Product...</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+            <parameter name="review_ids" xsi:type="text" visible="true" required="false" sort_order="40">
+                <label translate="true">Review IDs</label>
+                <description translate="true">In the order to show, separated by commas (Marketing > All Reviews, column ID).</description>
+                <depends>
+                    <parameter name="source" value="ids"/>
+                </depends>
+            </parameter>
+            <parameter name="count" xsi:type="text" visible="true" required="true" sort_order="50">
+                <label translate="true">Number of Reviews</label>
+                <description translate="true">1 to 30.</description>
+                <value>6</value>
+            </parameter>
+            <parameter name="min_rating" xsi:type="select" visible="true" required="false" sort_order="60">
+                <label translate="true">Minimum Rating</label>
+                <options>
+                    <option name="r1" value="1" selected="true"><label translate="true">1 star and up (all)</label></option>
+                    <option name="r2" value="2"><label translate="true">2 stars and up</label></option>
+                    <option name="r3" value="3"><label translate="true">3 stars and up</label></option>
+                    <option name="r4" value="4"><label translate="true">4 stars and up</label></option>
+                    <option name="r5" value="5"><label translate="true">5 stars only</label></option>
+                </options>
+            </parameter>
+            <parameter name="only_photos" xsi:type="select" visible="true" required="false" sort_order="70" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Only Reviews with Photos</label>
+                <description translate="true">Needs Customer Photos switched on for the store view.</description>
+            </parameter>
+            <parameter name="display" xsi:type="select" visible="true" required="true" sort_order="80">
+                <label translate="true">Display</label>
+                <options>
+                    <option name="grid" value="grid" selected="true"><label translate="true">Grid</label></option>
+                    <option name="carousel" value="carousel"><label translate="true">Carousel</label></option>
+                    <option name="strip" value="strip"><label translate="true">Home page strip (dark, with the shop's average)</label></option>
+                    <option name="sidebar" value="sidebar"><label translate="true">Sidebar list</label></option>
+                </options>
+            </parameter>
+            <parameter name="columns" xsi:type="select" visible="true" required="false" sort_order="90">
+                <label translate="true">Columns</label>
+                <description translate="true">On computers; 2 on tablets and 1 on phones.</description>
+                <depends>
+                    <parameter name="display" value="grid"/>
+                </depends>
+                <options>
+                    <option name="c2" value="2"><label>2</label></option>
+                    <option name="c3" value="3" selected="true"><label>3</label></option>
+                    <option name="c4" value="4"><label>4</label></option>
+                </options>
+            </parameter>
+            <parameter name="autoplay" xsi:type="select" visible="true" required="false" sort_order="95" source_model="Magento\Config\Model\Config\Source\Yesno">
+                <label translate="true">Scroll by Itself</label>
+                <description translate="true">Every 5 seconds; it pauses under the mouse or keyboard focus and never moves for visitors who ask for reduced motion.</description>
+                <depends>
+                    <parameter name="display" value="carousel"/>
+                </depends>
+            </parameter>
+            <parameter name="style" xsi:type="select" visible="true" required="false" sort_order="100">
+                <label translate="true">Style</label>
+                <options>
+                    <option name="c" value="c" selected="true"><label translate="true">C · Quote</label></option>
+                    <option name="t1" value="1"><label translate="true">1 · Summary + list</label></option>
+                    <option name="t2" value="2"><label translate="true">2 · Card with initial</label></option>
+                    <option name="t3" value="3"><label translate="true">3 · Two columns</label></option>
+                    <option name="t4" value="4"><label translate="true">4 · Timeline</label></option>
+                    <option name="t5" value="5"><label translate="true">5 · Editorial</label></option>
+                    <option name="t6" value="6"><label translate="true">6 · Compact</label></option>
+                    <option name="t7" value="7"><label translate="true">7 · Mosaic</label></option>
+                    <option name="t8" value="8"><label translate="true">8 · Dark</label></option>
+                    <option name="t9" value="9"><label translate="true">9 · Conversation</label></option>
+                    <option name="t10" value="10"><label translate="true">10 · Filters</label></option>
+                </options>
+            </parameter>
+            <parameter name="show_product" xsi:type="select" visible="true" required="false" sort_order="110">
+                <label translate="true">Show the Product</label>
+                <description translate="true">Product name, picture and link on each review.</description>
+                <options>
+                    <option name="auto" value="auto" selected="true"><label translate="true">Default (yes for the latest and chosen reviews, no for one product)</label></option>
+                    <option name="yes" value="1"><label translate="true">Yes</label></option>
+                    <option name="no" value="0"><label translate="true">No</label></option>
+                </options>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

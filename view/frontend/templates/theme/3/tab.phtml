@@ -1,0 +1,34 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 3 "Two columns", Reviews tab: the summary on the same two columns as the reviews (the
+ * average, stars and count on the left; the count per star and "Write a review" on the right), the form, the list.
+ * On phones the columns stack.
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_tab.phtml');
+?>
+<div class="smcr smcr-t3<?= $total ? '' : ' smcr--empty' ?>">
+    <?php if ($showSummary): ?>
+        <div class="smcr-b smcr-bsum">
+            <div class="smcr-side">
+                <?php if ($total): ?>
+                    <div class="smcr-score"><?= $escaper->escapeHtml($viewModel->average($sum['average'])) ?></div>
+                    <?= /* @noEscape */ $avgStars() ?>
+                    <span class="smcr-date smcr-count"><?= $escaper->escapeHtml($viewModel::countLabel($total)) ?></span>
+                <?php else: ?>
+                    <span class="smcr-stars smcr-w0" aria-hidden="true"><span></span></span>
+                <?php endif; ?>
+            </div>
+            <div><?= /* @noEscape */ $total ? $bars() : $none ?><?= /* @noEscape */ $write('smcr-ghost') ?></div>
+        </div>
+    <?php else: ?>
+        <div class="smcr-top"><?= /* @noEscape */ $write() ?></div>
+    <?php endif; ?>
+    <?= /* @noEscape */ $formBelow ? '' : $form() ?>
+    <?= /* @noEscape */ $list ?>
+    <?= /* @noEscape */ $formBelow ? $form() : '' ?>
+</div>
+<?= /* @noEscape */ $rest ?>
+<?= /* @noEscape */ $init('.smcr-t3') ?>

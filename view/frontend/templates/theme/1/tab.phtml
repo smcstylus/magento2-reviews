@@ -1,0 +1,72 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 1 "Summary + list", Reviews tab: summary (average, count per star, "Write a review")
+ * on the left; the form, hidden until asked for, and the review list (loaded by Magento's process-reviews) on the
+ * right (Form Position: above or below the list). Without reviews the form starts open.
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \SMCstylus\Reviews\ViewModel\Reviews $viewModel
+ */
+$viewModel = $block->getData('view_model');
+$sum = $viewModel->summary((int)$block->getProductId());
+$total = $sum['total'];
+$formOpen = $viewModel->formOpen($total);
+$showSummary = $viewModel->showSummary();
+$formBlock = $block->getChildBlock('review_form');
+$writeButton = '<button type="button" class="smcr-write' . ($formOpen ? ' on' : '') . '" aria-controls="smcr-form" aria-expanded="'
+    . ($formOpen ? 'true' : 'false') . '">' . $escaper->escapeHtml(__('Write a review')) . '</button>';
+?>
+<div class="smcr smcr-t1<?= $total ? '' : ' smcr--empty' ?><?= $showSummary ? '' : ' smcr--nosum' ?>">
+    <?php if ($showSummary): ?>
+        <aside class="smcr-sum">
+            <?php if ($total): ?>
+                <div class="smcr-score"><?= $escaper->escapeHtml($viewModel->average($sum['average'])) ?></div>
+                <span class="smcr-stars smcr-stars--big smcr-w<?= (int)$viewModel::step($sum['average'] * 20) ?>"
+                      role="img" aria-label="<?= $escaper->escapeHtmlAttr(__('%1 of 5 stars', $viewModel->average($sum['average']))) ?>"><span></span></span>
+                <div class="smcr-count"><?= $escaper->escapeHtml($viewModel::countLabel($total)) ?></div>
+                <?php if ($sum['voted']): ?>
+                    <ul class="smcr-bars">
+                        <?php for ($s = 5; $s >= 1; $s--): ?>
+                            <li><span><?= (int)$s ?> ★</span><i class="smcr-w<?= (int)$viewModel::step($sum['stars'][$s] / $sum['voted'] * 100) ?>"><b></b></i><span><?= (int)$sum['stars'][$s] ?></span></li>
+                        <?php endfor; ?>
+                    </ul>
+                <?php endif; ?>
+            <?php else: ?>
+                <span class="smcr-stars smcr-stars--big smcr-w0" aria-hidden="true"><span></span></span>
+                <p class="smcr-none"><?= $escaper->escapeHtml(__('This product has no reviews yet. Be the first to say what you think.')) ?></p>
+            <?php endif; ?>
+            <?= /* @noEscape */ $writeButton ?>
+        </aside>
+    <?php endif; ?>
+    <div class="smcr-main">
+        <?php if (!$showSummary): ?>
+            <div class="smcr-top"><?= /* @noEscape */ $writeButton ?></div>
+        <?php endif; ?>
+        <?php $form = '<div class="smcr-form" id="smcr-form"' . ($formOpen ? '' : ' hidden') . '>' . $block->getChildHtml('review_form') . '</div>'; ?>
+        <?php if (!$viewModel->formBelow()): ?>
+            <?= /* @noEscape */ $form ?>
+        <?php endif; ?>
+        <div id="product-review-container" data-role="product-review"></div>
+        <?php if ($viewModel->formBelow()): ?>
+            <?= /* @noEscape */ $form ?>
+        <?php endif; ?>
+    </div>
+</div>
+<?php foreach ($block->getChildNames() as $child): ?>
+    <?php if ($formBlock && $child === $formBlock->getNameInLayout()) { continue; } ?>
+    <?= $block->getLayout()->renderElement($child) ?>
+<?php endforeach; ?>
+<script type="text/x-magento-init">
+    {
+        "*": {
+            "Magento_Review/js/process-reviews": {
+                "productReviewUrl": "<?= $escaper->escapeJs($block->getProductReviewUrl()) ?>",
+                "reviewsTabSelector": "#tab-label-reviews"
+            }
+        },
+        ".smcr-t1": {
+            "SMCstylus_Reviews/js/reviews": <?= /* @noEscape */ json_encode($viewModel->jsConfig(), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>
+        }
+    }
+</script>

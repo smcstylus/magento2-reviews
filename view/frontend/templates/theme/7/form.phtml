@@ -1,0 +1,26 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 7 "Mosaic", review form in the floating panel: handle (phones), "×", heading, stars,
+ * name, title, text, "Add photos" (when on), Submit and Cancel.
+ *
+ * @var \Magento\Review\Block\Form $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_form.phtml');
+?>
+<div class="block review-add smcr-fx smcr-panel">
+    <span class="smcr-handle" aria-hidden="true"></span>
+    <button type="button" class="smcr-cancel smcr-x" aria-label="<?= $escaper->escapeHtmlAttr(__('Close the form')) ?>">×</button>
+    <?= /* @noEscape */ $heading() ?>
+    <?php if ($allowed): ?>
+        <?= /* @noEscape */ $formStart ?>
+            <?= /* @noEscape */ $rating() ?>
+            <?= /* @noEscape */ $field('nickname') . $field('title') . $field('detail') ?>
+            <?= /* @noEscape */ $photos ?>
+            <?= /* @noEscape */ $actions() ?>
+            <?= /* @noEscape */ $note ?>
+        <?= /* @noEscape */ $formEnd ?>
+    <?php else: ?>
+        <?= /* @noEscape */ $notLogged ?>
+    <?php endif; ?>
+</div>

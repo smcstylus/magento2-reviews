@@ -1,0 +1,21 @@
+<!--@subject {{trans "We answered your review of %product_name" product_name=$product_name}} @-->
+<!--@vars {
+"var nickname":"Review author",
+"var review_title":"Review title",
+"var reply":"Shop reply",
+"var product_name":"Product name",
+"var product_url":"Product page URL"
+} @-->
+{{template config_path="design/email/header_template"}}
+
+<p class="greeting">{{trans "Hello %nickname," nickname=$nickname}}</p>
+<p>{{trans "Thank you for your review of %product_name. We have answered it:" product_name=$product_name}}</p>
+{{depend review_title}}<p><strong>{{var review_title}}</strong></p>{{/depend}}
+<table class="message-info" style="width: 100%;">
+    <tr>
+        <td style="padding: 12px 16px; background: #f6f4f1; border-left: 3px solid #8c6a4f;">{{var reply|escape|nl2br}}</td>
+    </tr>
+</table>
+<p><a href="{{var product_url}}">{{trans "See the review and the reply on the product page"}}</a></p>
+
+{{template config_path="design/email/footer_template"}}

@@ -1,0 +1,66 @@
+/**
+ * SMCstylus_Reviews – theme 10 "Filters": filter buttons, long texts cut with "Read more", the form as an accordion
+ * with the rating as word buttons.
+ */
+.smcr-t10 { margin-top: 10px; }
+.smcr-t10 .smcr-fsum { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; margin: 0 0 14px; }
+.smcr-t10 .smcr-fscore { display: flex; align-items: center; gap: 14px; }
+.smcr-t10 .smcr-k { font: 500 44px/1 var(--smcr-head); }
+.smcr-t10 .smcr-fscore .smcr-none { margin: 0; }
+
+/* chips */
+.smcr-t10 .smcr-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.smcr.smcr-t10 .smcr-chip {
+    border: 1px solid #ccc; background: #fff; color: var(--smcr-ink); border-radius: 999px; padding: 5px 14px; height: auto; min-height: 0;
+    font-size: 13px; line-height: 1.4; font-weight: 400; text-transform: none; letter-spacing: 0; cursor: pointer; box-shadow: none;
+}
+.smcr.smcr-t10 .smcr-chip:hover { border-color: #111; }
+.smcr-t10 .smcr-chip .smcr-c { color: var(--smcr-muted); margin-left: 2px; }
+.smcr-t10 .smcr-chip .smcr-s { color: var(--smcr-star); }
+.smcr.smcr-t10 .smcr-chip[aria-pressed="true"] { background: #111; color: #fff; border-color: #111; }
+.smcr-t10 .smcr-chip[aria-pressed="true"] .smcr-c { color: #bbb; }
+.smcr-t10 .smcr-nomatch { text-align: center; padding: 26px 10px; color: var(--smcr-muted); border-top: 1px solid var(--smcr-line); }
+
+/* accordion form */
+.smcr-t10 .smcr-acc { border: 1px solid var(--smcr-line); border-radius: 8px; margin: 0 0 18px; overflow: hidden; }
+.smcr-t10 #product-review-container + .smcr-acc { margin: 18px 0 0; }
+.smcr.smcr-t10 .smcr-acc-head {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; margin: 0; padding: 13px 18px; border: 0; border-radius: 0;
+    background: var(--smcr-soft); color: var(--smcr-ink); font: 500 15px var(--smcr-head); text-transform: uppercase; letter-spacing: .03em; text-align: left;
+}
+.smcr.smcr-t10 .smcr-acc-head::after { content: "+"; font-size: 22px; line-height: 1; }
+.smcr.smcr-t10 .smcr-acc-head.on { background: var(--smcr-soft); color: var(--smcr-ink); }
+.smcr.smcr-t10 .smcr-acc-head.on::after { content: "\2212"; }
+.smcr-t10 .smcr-fbody { padding: 18px; margin: 0; }
+.smcr-t10 .review-field-ratings > .label {
+    position: static; width: auto; height: auto; margin: 0 0 6px; overflow: visible; clip: auto; font: 500 13px var(--smcr-head); text-transform: uppercase;
+}
+.smcr-t10 .review-field-ratings > .label::after { content: "*"; color: #e02b27; margin-left: 5px; }
+/* the rating as word buttons over Magento's radios (the store theme's stars are switched off here) */
+.smcr-t10 .review-field-rating .smcr-pills { display: flex; flex-wrap: wrap; gap: 6px; width: auto; height: auto; overflow: visible; }
+.smcr-t10 .smcr-pills::before, .smcr-t10 .smcr-pills label::before { content: none; display: none; }
+.smcr-t10 .smcr-pills label {
+    position: static; display: inline-block; border: 1px solid #ccc; border-radius: 4px; padding: 6px 10px; background: #fff; font-size: 13px; line-height: 1.4; cursor: pointer;
+}
+.smcr-t10 .smcr-pills label span { position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; }
+.smcr-t10 .smcr-pills label b { color: var(--smcr-star); font-weight: 600; }
+.smcr-t10 .smcr-pills label:hover { border-color: #111; }
+.smcr-t10 .smcr-pills input:checked + label { background: var(--smcr-star); border-color: var(--smcr-star); color: #111; }
+.smcr-t10 .smcr-pills input:checked + label b { color: #111; }
+.smcr-t10 .smcr-pills input:focus-visible + label { outline: 2px solid var(--smcr-accent); outline-offset: 2px; }
+.smcr-t10 .review-field-rating { align-items: center; }
+.smcr.smcr-t10 .smcr-fbody input.input-text, .smcr.smcr-t10 .smcr-fbody textarea {
+    background: var(--smcr-soft); border: 1px solid transparent; border-bottom: 2px solid #bbb; border-radius: 4px 4px 0 0; box-shadow: none;
+}
+.smcr.smcr-t10 .smcr-fbody input.input-text:focus, .smcr.smcr-t10 .smcr-fbody textarea:focus { outline: 0; border-bottom-color: var(--smcr-accent); background: #fff; }
+
+/* items */
+.smcr-t10 .smcr-fitem { padding: 18px 0; border-top: 1px solid var(--smcr-line); }
+.smcr-t10 .smcr-hd { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; }
+.smcr-t10 .smcr-title { font: 500 16px var(--smcr-head); margin: 6px 0 0; }
+.smcr-t10 .smcr-text { margin-top: 8px; }
+.smcr-t10 .smcr-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.smcr.smcr-t10 .smcr-rm {
+    background: none; border: 0; box-shadow: none; padding: 2px 0; height: auto; min-height: 0; color: var(--smcr-accent); font-weight: 600; font-size: 13px;
+    text-decoration: underline; text-transform: none; cursor: pointer;
+}

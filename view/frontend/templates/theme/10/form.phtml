@@ -1,0 +1,25 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 10 "Filters", review form in the accordion: "Your rating" as word buttons
+ * (1★ Poor ... 5★ Excellent), filled fields with a line under them, "Add photos" (when on), Submit and Cancel.
+ *
+ * @var \Magento\Review\Block\Form $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_form.phtml');
+?>
+<div class="block review-add smcr-fx smcr-fbody">
+    <p class="smcr-for"><?= $escaper->escapeHtml(__('for %1', $block->getProductInfo()->getName())) ?></p>
+    <?php if ($allowed): ?>
+        <?= /* @noEscape */ $formStart ?>
+            <?= /* @noEscape */ $rating('pills') ?>
+            <div class="smcr-g2"><?= /* @noEscape */ $field('nickname') . $field('title') ?></div>
+            <?= /* @noEscape */ $field('detail') ?>
+            <?= /* @noEscape */ $photos ?>
+            <?= /* @noEscape */ $actions() ?>
+            <?= /* @noEscape */ $note ?>
+        <?= /* @noEscape */ $formEnd ?>
+    <?php else: ?>
+        <?= /* @noEscape */ $notLogged ?>
+    <?php endif; ?>
+</div>

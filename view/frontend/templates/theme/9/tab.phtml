@@ -1,0 +1,34 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 9 "Conversation", Reviews tab: a chat header (the shop's initial, "What customers
+ * say", average and count, "Write a review"), the reviews as messages with the shop replies as answers on the right
+ * ("More reviews") and the form as a message box.
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_tab.phtml');
+?>
+<div class="smcr smcr-t9<?= $total ? '' : ' smcr--empty' ?>">
+    <?php if ($showSummary): ?>
+        <div class="smcr-chead">
+            <span class="smcr-av smcr-av--shop" aria-hidden="true"><?= $escaper->escapeHtml($viewModel->storeInitial()) ?></span>
+            <div class="smcr-ti">
+                <b><?= $escaper->escapeHtml(__('What customers say')) ?></b>
+                <?php if ($total): ?>
+                    <span><?= $escaper->escapeHtml($viewModel->average($sum['average'])) ?> <?= /* @noEscape */ $avgStars() ?> · <?= $escaper->escapeHtml($viewModel::countLabel($total)) ?></span>
+                <?php else: ?>
+                    <?= /* @noEscape */ $none ?>
+                <?php endif; ?>
+            </div>
+            <?= /* @noEscape */ $write() ?>
+        </div>
+    <?php else: ?>
+        <div class="smcr-top"><?= /* @noEscape */ $write() ?></div>
+    <?php endif; ?>
+    <?= /* @noEscape */ $formBelow ? '' : $form() ?>
+    <?= /* @noEscape */ $list ?>
+    <?= /* @noEscape */ $formBelow ? $form() : '' ?>
+</div>
+<?= /* @noEscape */ $rest ?>
+<?= /* @noEscape */ $init('.smcr-t9') ?>

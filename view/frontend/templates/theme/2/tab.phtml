@@ -1,0 +1,36 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 2 "Card with initial", Reviews tab: a summary card with the average in a big circle,
+ * the stars, the share of 4-5 star reviews and the count per star; the form as a card built like a review (a "?"
+ * in place of the initial, stars top right); the review cards (list loaded by process-reviews, "More reviews").
+ *
+ * @var \Magento\Review\Block\Product\Review $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_tab.phtml');
+?>
+<div class="smcr smcr-t2<?= $total ? '' : ' smcr--empty' ?>">
+    <?php if ($showSummary): ?>
+        <div class="smcr-card smcr-sumcard">
+            <?php if ($total): ?>
+                <div class="smcr-bigav"><?= $escaper->escapeHtml($viewModel->average($sum['average'])) ?><small><?= $escaper->escapeHtml(__('of 5')) ?></small></div>
+                <div>
+                    <?= /* @noEscape */ $avgStars('big') ?>
+                    <div class="smcr-count"><?= $escaper->escapeHtml($viewModel::countLabel($total)) ?><?php if ($sum['voted']): ?> · <?= $escaper->escapeHtml(__('%1 of %2 customers give 4 or 5 stars', $viewModel::good($sum), $sum['voted'])) ?><?php endif; ?></div>
+                    <?= /* @noEscape */ $bars() ?>
+                </div>
+            <?php else: ?>
+                <div class="smcr-bigav smcr-bigav--none" aria-hidden="true">?</div>
+                <?= /* @noEscape */ $none ?>
+            <?php endif; ?>
+            <?= /* @noEscape */ $write('smcr-ghost') ?>
+        </div>
+    <?php else: ?>
+        <div class="smcr-top"><?= /* @noEscape */ $write() ?></div>
+    <?php endif; ?>
+    <?= /* @noEscape */ $formBelow ? '' : $form() ?>
+    <?= /* @noEscape */ $list ?>
+    <?= /* @noEscape */ $formBelow ? $form() : '' ?>
+</div>
+<?= /* @noEscape */ $rest ?>
+<?= /* @noEscape */ $init('.smcr-t2') ?>

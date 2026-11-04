@@ -1,0 +1,47 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 4 "Timeline", review form in steps: 1 the rating, 2 the title and the text, 3 the name,
+ * "Add photos" (when on) and Submit. reviews.js shows one step at a time ("Next" checks the step's fields, "Back");
+ * without it, or when Submit finds an error, every step is shown.
+ *
+ * @var \Magento\Review\Block\Form $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_form.phtml');
+$labels = [(string)__('Step %1 of %2', 1, 3), (string)__('Step %1 of %2', 2, 3), (string)__('Step %1 of %2', 3, 3)];
+$next = '<button type="button" class="action primary smcr-next" data-smcr-next>' . $escaper->escapeHtml(__('Next')) . '</button>';
+$back = '<button type="button" class="smcr-back" data-smcr-back>' . $escaper->escapeHtml(__('Back')) . '</button>';
+?>
+<div class="block review-add smcr-fx smcr-stepper" data-smcr-steps data-labels="<?= $escaper->escapeHtmlAttr(json_encode($labels)) ?>">
+    <div class="smcr-shead">
+        <h3 class="smcr-fh"><?= $escaper->escapeHtml(__('Write a review')) ?></h3>
+        <?php if ($allowed): ?><span class="smcr-prog" data-smcr-progress aria-live="polite"></span><?php endif; ?>
+    </div>
+    <p class="smcr-for"><?= $escaper->escapeHtml(__('for %1', $block->getProductInfo()->getName())) ?></p>
+    <?php if ($allowed): ?>
+        <?= /* @noEscape */ $formStart ?>
+            <ol class="smcr-steps">
+                <li class="smcr-step" data-smcr-step>
+                    <div class="smcr-sh"><?= $escaper->escapeHtml(__('Your rating')) ?></div>
+                    <div class="smcr-step-body"><?= /* @noEscape */ $rating() ?><div class="smcr-nav"><?= /* @noEscape */ $next ?></div></div>
+                </li>
+                <li class="smcr-step" data-smcr-step>
+                    <div class="smcr-sh"><?= $escaper->escapeHtml(__('Your opinion')) ?></div>
+                    <div class="smcr-step-body"><?= /* @noEscape */ $field('title') . $field('detail') ?><div class="smcr-nav"><?= /* @noEscape */ $next . $back ?></div></div>
+                </li>
+                <li class="smcr-step" data-smcr-step>
+                    <div class="smcr-sh"><?= $escaper->escapeHtml(__('Who you are')) ?></div>
+                    <div class="smcr-step-body">
+                        <?= /* @noEscape */ $field('nickname') ?>
+                        <?= /* @noEscape */ $photos ?>
+                        <?= /* @noEscape */ $actions() ?>
+                        <div class="smcr-nav smcr-nav--last"><?= /* @noEscape */ $back ?></div>
+                        <?= /* @noEscape */ $note ?>
+                    </div>
+                </li>
+            </ol>
+        <?= /* @noEscape */ $formEnd ?>
+    <?php else: ?>
+        <?= /* @noEscape */ $notLogged ?>
+    <?php endif; ?>
+</div>

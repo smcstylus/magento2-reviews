@@ -1,0 +1,31 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 2 "Card with initial", review list: count and sort, then one card per review (initial
+ * of the author in a circle, name, date, "Verified buyer", stars on the right; title, text, votes, shop reply) and
+ * "More reviews" while there are more pages.
+ *
+ * @var \SMCstylus\Reviews\Block\ListView $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_list.phtml');
+?>
+<?php if (count($items)): ?>
+    <div class="block review-list smcr-list" id="customer-reviews">
+        <?= /* @noEscape */ $toolbar() ?>
+        <ol class="smcr-items" data-smcr-items>
+            <?php foreach ($items as $review): ?>
+                <li class="smcr-item smcr-card"<?= /* @noEscape */ $itemAttr($review) ?>>
+                    <div class="smcr-card-top">
+                        <span class="smcr-av" aria-hidden="true"><?= $escaper->escapeHtml($viewModel::initial((string)$review->getNickname())) ?></span>
+                        <div class="smcr-card-who"><?= /* @noEscape */ $who($review) . $date($review) . ' ' . $badge($review) ?></div>
+                        <?= /* @noEscape */ $stars($review) ?>
+                    </div>
+                    <?= /* @noEscape */ $title($review) . $text($review) ?>
+                    <?= /* @noEscape */ $photos($review) ?>
+                    <?= /* @noEscape */ $votes($review) . $reply($review) ?>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+        <?= /* @noEscape */ $more() ?>
+    </div>
+<?php endif; ?>

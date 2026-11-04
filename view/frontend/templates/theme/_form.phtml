@@ -1,0 +1,115 @@
+<?php
+/**
+ * SMCstylus_Reviews – Pieces of the review form shared by themes 2-10 (included by theme/<n>/form.phtml, which
+ * lays them out). Based on Magento_Review::form.phtml (Copyright (c) Magento, Inc., AFL-3.0; see NOTICE): field
+ * names and ids, the form key, the validation and the submit scripts are Magento's.
+ *
+ * Defines: $allowed, $formStart, $formEnd, $heading(), $rating('stars'|'pills'), $field('nickname'|'title'|'detail', rows),
+ * $actions(), $note, $photos ("Add photos", empty while off), $notLogged.
+ *
+ * @var \Magento\Review\Block\Form $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+//phpcs:disable Generic.Files.LineLength
+$words = [];
+foreach ([1 => 'Poor', 2 => 'Fair', 3 => 'Good', 4 => 'Very good', 5 => 'Excellent'] as $n => $word) {
+    $words[$n] = [(string)__('%1 of 5: %2', $n, __($word)), (string)__($word)];
+}
+$allowed = (bool)$block->getAllowWriteReviewFlag();
+$productName = (string)$block->getProductInfo()->getName();
+
+$formStart = '<form action="' . $escaper->escapeUrl($block->getAction()) . '" class="review-form" method="post" enctype="multipart/form-data" id="review-form" data-role="product-review-form" data-bind="scope: \'review-form\'">'
+    . $block->getBlockHtml('formkey') . $block->getChildHtml('form_fields_before')
+    . '<fieldset class="fieldset review-fieldset" data-hasrequired="' . $escaper->escapeHtmlAttr(__('* Required Fields')) . '">';
+
+$formEnd = '</fieldset></form>'
+    . '<script type="text/x-magento-init">{"[data-role=product-review-form]": {"Magento_Ui/js/core/app": ' . $block->getJsLayout() . '},'
+    . '"#review-form": {"Magento_Review/js/error-placement": {}, "Magento_Review/js/validate-review": {}, "Magento_Review/js/submit-review": {}}}</script>';
+
+$heading = static function (string $tag = 'h3', string $title = '') use ($escaper, $productName): string {
+    return '<' . $tag . ' class="smcr-fh">' . $escaper->escapeHtml($title !== '' ? $title : __('Write a review')) . '</' . $tag . '>'
+        . '<p class="smcr-for">' . $escaper->escapeHtml(__('for %1', $productName)) . '</p>';
+};
+
+/** The rating control: Magento's radios; 'stars' = the store theme's star control, 'pills' = "1★ Poor" buttons (theme 10). */
+$rating = static function (string $style = 'stars') use ($block, $escaper, $words): string {
+    if (!$block->getRatings() || !$block->getRatings()->getSize()) {
+        return '';
+    }
+    $single = $block->getRatings()->getSize() === 1;
+    $hint = json_encode(array_column(array_values($words), 0));
+    ob_start();
+    ?>
+    <span id="input-message-box"></span>
+    <fieldset class="field required review-field-ratings">
+        <legend class="label"><span><?= $escaper->escapeHtml(__('Your Rating')) ?></span></legend>
+        <div class="control">
+            <div class="nested" id="product-review-table">
+                <?php foreach ($block->getRatings() as $r): ?>
+                    <?php $code = (string)$r->getRatingCode(); ?>
+                    <div class="field choice review-field-rating<?= $single ? ' smcr-single' : '' ?>">
+                        <label class="label" id="<?= $escaper->escapeHtmlAttr($code) ?>_rating_label"><span><?= $escaper->escapeHtml($code) ?></span></label>
+                        <div class="control review-control-vote<?= $style === 'pills' ? ' smcr-pills' : '' ?>">
+                            <?php $i = 1; foreach ($r->getOptions() as $option): ?>
+                                <?php $optionId = $code . '_' . $option->getValue(); ?>
+                                <input type="radio"
+                                       name="ratings[<?= $escaper->escapeHtmlAttr($r->getId()) ?>]"
+                                       id="<?= $escaper->escapeHtmlAttr($optionId) ?>"
+                                       value="<?= $escaper->escapeHtmlAttr($option->getId()) ?>"
+                                       class="radio"
+                                       data-validate="{'rating-required':true}"
+                                       aria-labelledby="<?= $escaper->escapeHtmlAttr($code) ?>_rating_label <?= $escaper->escapeHtmlAttr($optionId) ?>_label"/>
+                                <label class="rating-<?= (int)$i ?>"
+                                       for="<?= $escaper->escapeHtmlAttr($optionId) ?>"
+                                       title="<?= $escaper->escapeHtmlAttr($words[$i][0] ?? '') ?>"
+                                       id="<?= $escaper->escapeHtmlAttr($optionId) ?>_label">
+                                    <?php if ($style === 'pills'): ?>
+                                        <span><b><?= (int)$i ?>★</b> <?= $escaper->escapeHtml($words[$i][1] ?? '') ?></span>
+                                    <?php else: ?>
+                                        <span><?= $escaper->escapeHtml($words[$i][0] ?? '') ?></span>
+                                    <?php endif; ?>
+                                </label>
+                                <?php $i++; ?>
+                            <?php endforeach; ?>
+                        </div>
+                        <span class="smcr-hint" aria-live="polite" data-words="<?= $escaper->escapeHtmlAttr($hint) ?>"></span>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+            <input type="hidden" name="validate_rating" class="validate-rating" value=""/>
+        </div>
+    </fieldset>
+    <?php
+    return (string)ob_get_clean();
+};
+
+/** One of the three text fields, with Magento's name, id, validation and knockout binding. */
+$field = static function (string $which, int $rows = 5) use ($escaper): string {
+    $f = [
+        'nickname' => ['nickname', 'nickname_field', 'review-field-nickname', __('Nickname'), __('How your name should appear'), 'value: nickname()'],
+        'title' => ['title', 'summary_field', 'review-field-summary', __('Review title'), __('Your opinion in a few words'), 'value: review().title'],
+        'detail' => ['detail', 'review_field', 'review-field-text', __('Review'), __('What you liked, how the installation and the delivery went...'), 'value: review().detail'],
+    ][$which];
+    $input = $which === 'detail'
+        ? '<textarea name="detail" id="review_field" cols="5" rows="' . $rows . '" data-validate="{required:true}" data-bind="' . $f[5] . '" placeholder="' . $escaper->escapeHtmlAttr($f[4]) . '"></textarea>'
+        : '<input type="text" name="' . $f[0] . '" id="' . $f[1] . '" class="input-text" data-validate="{required:true}" data-bind="' . $f[5] . '" placeholder="' . $escaper->escapeHtmlAttr($f[4]) . '"/>';
+
+    return '<div class="field ' . $f[2] . ' required"><label for="' . $f[1] . '" class="label"><span>' . $escaper->escapeHtml($f[3])
+        . '</span></label><div class="control">' . $input . '</div></div>';
+};
+
+$actions = static function (string $send = '', string $cancel = '') use ($escaper): string {
+    return '<div class="actions-toolbar review-form-actions"><div class="primary actions-primary">'
+        . '<button type="submit" class="action submit primary"><span>' . $escaper->escapeHtml($send !== '' ? $send : __('Submit Review')) . '</span></button>'
+        . '<button type="button" class="smcr-cancel">' . $escaper->escapeHtml($cancel !== '' ? $cancel : __('Cancel review')) . '</button>'
+        . '</div></div>';
+};
+
+$note = '<p class="smcr-note">' . $escaper->escapeHtml(__('Your review appears on the site after we approve it.')) . '</p>';
+
+// "Add photos" (child block smcr_photos of the form; empty while photos are off). The form posts multipart for it.
+$photos = (string)$block->getChildHtml('smcr_photos');
+
+$notLogged = '<div class="message info notlogged" id="review-form"><div>'
+    . $escaper->escapeHtml(__('Only registered users can write reviews. Please <a href="%1">Sign in</a> or <a href="%2">create an account</a>', $block->getLoginLink(), $block->getRegisterUrl()), ['a'])
+    . '</div></div>';

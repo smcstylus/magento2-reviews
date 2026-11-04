@@ -1,0 +1,147 @@
+<?php
+/**
+ * SMCstylus_Reviews – "SMCstylus Reviews" widget: title, then the reviews as a grid (3/2/1 columns by width), a carousel
+ * (scroll snap, ‹ › buttons, dots, ← → keys, optional autoplay), a dark home strip (the average of the shop and
+ * scrolling mini cards) or a sidebar list. Cards in style "C · Quote" or the look of a Reviews tab theme. Photos open in
+ * the photo viewer. Its CSS comes with it (a widget in a CMS page is rendered after the page head).
+ *
+ * @var \SMCstylus\Reviews\Block\Widget\Reviews $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+//phpcs:disable Generic.Files.LineLength
+$data = $block->getWidgetData();
+$vm = $block->getViewModel();
+$display = $block->display();
+$showProduct = $block->showProduct();
+$stats = $data['stats'];
+$title = trim((string)$block->getData('title'));
+$id = 'smcrw-' . preg_replace('/[^a-z0-9_-]/i', '', (string)$block->getNameInLayout());
+$avgLine = $stats['voted'] ? (string)__('%1 of 5', $vm->average($stats['average'])) . ' · ' . $vm::countLabel($stats['total']) : '';
+
+$stars = static function (?float $rating, string $size = '') use ($vm, $escaper): string {
+    if ($rating === null) {
+        return '';
+    }
+    return '<span class="smcr-stars' . ($size !== '' ? ' smcr-stars--' . $size : '') . ' smcr-w' . (int)$vm::step($rating * 20) . '" role="img" aria-label="'
+        . $escaper->escapeHtmlAttr(__('%1 of 5 stars', $vm->average($rating))) . '"><span></span></span>';
+};
+$quote = static function (array $r, int $cut = 0) use ($escaper, $vm): string {
+    $title = trim((string)$r['title']);
+    $text = $cut ? $vm::cut((string)$r['detail'], $cut) : trim((string)$r['detail']);
+    return ($title !== '' ? '<b>' . $escaper->escapeHtml($title) . '.</b> ' : '') . nl2br($escaper->escapeHtml($text));
+};
+$photos = static function (array $r) use ($escaper): string {
+    if (!$r['photos']) {
+        return '';
+    }
+    $html = '<div class="smcr-photos" data-smcr-gallery>';
+    foreach ($r['photos'] as $i => $p) {
+        $html .= '<button type="button" class="smcr-ph" data-smcr-photo="' . $escaper->escapeUrl($p['url']) . '"><img src="' . $escaper->escapeUrl($p['thumb'])
+            . '" alt="' . $escaper->escapeHtmlAttr(__('Photo %1 by %2', $i + 1, (string)$r['nickname'])) . '" loading="lazy" decoding="async" width="64" height="64"/></button>';
+    }
+    return $html . '</div>';
+};
+$badge = static fn(array $r): string => (int)$r['verified'] && $vm->showVerified()
+    ? '<span class="smcr-vb">' . $escaper->escapeHtml(__('Verified buyer')) . '</span>' : '';
+$date = static fn(array $r): string => '<time class="smcr-date" datetime="' . $escaper->escapeHtmlAttr(substr((string)$r['created_at'], 0, 10)) . '">'
+    . $escaper->escapeHtml($block->formatDate($r['created_at'], \IntlDateFormatter::SHORT)) . '</time>';
+$product = static function (array $r) use ($escaper, $showProduct): string {
+    if (!$showProduct) {
+        return '';
+    }
+    return '<a class="smcr-wprod" href="' . $escaper->escapeUrl($r['product']['url']) . '"><img src="' . $escaper->escapeUrl($r['product']['thumb'])
+        . '" alt="" loading="lazy" decoding="async" width="44" height="44"/><span><span class="smcr-pn">' . $escaper->escapeHtml($r['product']['name'])
+        . '</span><span class="smcr-vp">' . $escaper->escapeHtml(__('View the product')) . ' ›</span></span></a>';
+};
+$card = static function (array $r) use ($stars, $badge, $quote, $photos, $date, $product, $escaper, $vm): string {
+    return '<article class="smcr-wcard"><div class="smcr-chd">' . $stars($r['rating']) . $badge($r) . '</div>'
+        . '<p class="smcr-ctxt">' . $quote($r) . '</p>' . $photos($r)
+        . '<div class="smcr-cby"><span class="smcr-av smcr-av--sm" aria-hidden="true">' . $escaper->escapeHtml($vm::initial((string)$r['nickname'])) . '</span>'
+        . '<span><b>' . $escaper->escapeHtml($r['nickname']) . '</b> · ' . $date($r) . '</span></div>' . $product($r) . '</article>';
+};
+$init = ['photos' => $vm::photoLabels(), 'autoplay' => $block->autoplay()];
+?>
+<link rel="stylesheet" href="<?= $escaper->escapeUrl($block->getViewFileUrl('SMCstylus_Reviews::css/reviews.css')) ?>"/>
+<link rel="stylesheet" href="<?= $escaper->escapeUrl($block->getViewFileUrl('SMCstylus_Reviews::css/widget.css')) ?>"/>
+<section class="smcr smcr-wd smcr-wd--<?= $escaper->escapeHtmlAttr($display) ?> smcr-ws-<?= $escaper->escapeHtmlAttr($block->style()) ?> smcr-cols-<?= (int)$block->columns() ?>" id="<?= $escaper->escapeHtmlAttr($id) ?>"<?= $title !== '' ? ' aria-labelledby="' . $escaper->escapeHtmlAttr($id) . '-h"' : '' ?>>
+    <?php if ($display === 'strip'): ?>
+        <div class="smcr-hstrip">
+            <div class="smcr-hsum">
+                <?php if ($title !== ''): ?><h2 class="smcr-htitle" id="<?= $escaper->escapeHtmlAttr($id) ?>-h"><?= $escaper->escapeHtml($title) ?></h2><?php endif; ?>
+                <?php if ($stats['voted']): ?>
+                    <div class="smcr-hk"><?= $escaper->escapeHtml($vm->average($stats['average'])) ?> <small><?= $escaper->escapeHtml(__('of 5')) ?></small></div>
+                    <?= /* @noEscape */ $stars($stats['average'], 'big') ?>
+                <?php endif; ?>
+                <div class="smcr-hlb"><?= $escaper->escapeHtml($vm::countLabel($stats['total'])) ?></div>
+            </div>
+            <div class="smcr-marq" role="region" aria-label="<?= $escaper->escapeHtmlAttr(__('Recent reviews')) ?>" tabindex="0">
+                <?php ob_start(); ?>
+                <?php foreach ($data['reviews'] as $r): ?>
+                    <li class="smcr-mini">
+                        <?= /* @noEscape */ $stars($r['rating']) ?>
+                        <p><?= /* @noEscape */ $quote($r, 110) ?></p>
+                        <div class="smcr-mwho"><?= $escaper->escapeHtml($r['nickname']) ?><?= $showProduct ? ' · ' . $escaper->escapeHtml($r['product']['name']) : '' ?></div>
+                    </li>
+                <?php endforeach; ?>
+                <?php $minis = (string)ob_get_clean(); ?>
+                <div class="smcr-mt">
+                    <ul class="smcr-mlist"><?= /* @noEscape */ $minis ?></ul>
+                    <ul class="smcr-mlist smcr-mcopy" aria-hidden="true"><?= /* @noEscape */ $minis ?></ul>
+                </div>
+            </div>
+        </div>
+    <?php elseif ($display === 'sidebar'): ?>
+        <div class="smcr-sidew">
+            <?php if ($title !== ''): ?><h2 class="smcr-stitle" id="<?= $escaper->escapeHtmlAttr($id) ?>-h"><?= $escaper->escapeHtml($title) ?></h2><?php endif; ?>
+            <?php if ($avgLine !== ''): ?><div class="smcr-ssub"><?= /* @noEscape */ $stars($stats['average']) ?> <?= $escaper->escapeHtml($avgLine) ?></div><?php endif; ?>
+            <ul class="smcr-slist">
+                <?php foreach ($data['reviews'] as $r): ?>
+                    <li class="smcr-si<?= $showProduct ? '' : ' smcr-si--np' ?>">
+                        <?php if ($showProduct): ?>
+                            <img class="smcr-pth" src="<?= $escaper->escapeUrl($r['product']['thumb']) ?>" alt="" loading="lazy" decoding="async" width="44" height="44"/>
+                        <?php endif; ?>
+                        <div>
+                            <?= /* @noEscape */ $stars($r['rating']) ?>
+                            <p><?= /* @noEscape */ $quote($r, 90) ?></p>
+                            <div class="smcr-date"><?= $escaper->escapeHtml($r['nickname']) ?><?php if ($showProduct): ?> · <a href="<?= $escaper->escapeUrl($r['product']['url']) ?>"><?= $escaper->escapeHtml($r['product']['name']) ?></a><?php endif; ?></div>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php else: ?>
+        <?php if ($title !== ''): ?><h2 class="smcr-wtitle" id="<?= $escaper->escapeHtmlAttr($id) ?>-h"><?= $escaper->escapeHtml($title) ?></h2><?php endif; ?>
+        <?php if ($avgLine !== ''): ?><p class="smcr-wsub"><?= $escaper->escapeHtml($avgLine) ?></p><?php endif; ?>
+        <?php if ($display === 'grid'): ?>
+            <div class="smcr-wgrid">
+                <?php foreach ($data['reviews'] as $r): ?>
+                    <?= /* @noEscape */ $card($r) ?>
+                <?php endforeach; ?>
+            </div>
+        <?php else: ?>
+            <?php $n = count($data['reviews']); ?>
+            <div class="smcr-car" data-smcr-carousel>
+                <div class="smcr-track" tabindex="0" role="region" aria-roledescription="<?= $escaper->escapeHtmlAttr(__('carousel')) ?>"
+                     aria-label="<?= $escaper->escapeHtmlAttr(($title !== '' ? $title . '. ' : '') . __('Use the left and right arrow keys.')) ?>">
+                    <?php foreach ($data['reviews'] as $i => $r): ?>
+                        <div class="smcr-slide" role="group" aria-roledescription="<?= $escaper->escapeHtmlAttr(__('review')) ?>" aria-label="<?= $escaper->escapeHtmlAttr(__('%1 of %2', $i + 1, $n)) ?>">
+                            <?= /* @noEscape */ $card($r) ?>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php if ($n > 1): ?>
+                    <div class="smcr-cnav">
+                        <button type="button" class="smcr-arr" data-smcr-prev aria-label="<?= $escaper->escapeHtmlAttr(__('Previous review')) ?>">‹</button>
+                        <div class="smcr-dots">
+                            <?php for ($i = 0; $i < $n; $i++): ?>
+                                <button type="button" data-smcr-dot="<?= (int)$i ?>" aria-label="<?= $escaper->escapeHtmlAttr(__('Go to review %1', $i + 1)) ?>" aria-current="<?= $i === 0 ? 'true' : 'false' ?>"></button>
+                            <?php endfor; ?>
+                        </div>
+                        <button type="button" class="smcr-arr" data-smcr-next aria-label="<?= $escaper->escapeHtmlAttr(__('Next review')) ?>">›</button>
+                    </div>
+                <?php endif; ?>
+            </div>
+        <?php endif; ?>
+    <?php endif; ?>
+</section>
+<script type="text/x-magento-init">{"#<?= $escaper->escapeJs($id) ?>": {"SMCstylus_Reviews/js/widget": <?= /* @noEscape */ json_encode($init, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>}}</script>

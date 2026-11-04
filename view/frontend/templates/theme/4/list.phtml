@@ -1,0 +1,30 @@
+<?php
+/**
+ * SMCstylus_Reviews – Theme 4 "Timeline", review list: count and sort, then the reviews on a time line (a gold dot
+ * for 3 stars and up, grey below): date, stars and title, text, author and "Verified buyer", votes, shop reply;
+ * "More reviews" while there are more pages.
+ *
+ * @var \SMCstylus\Reviews\Block\ListView $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+include $block->getTemplateFile('SMCstylus_Reviews::theme/_list.phtml');
+?>
+<?php if (count($items)): ?>
+    <div class="block review-list smcr-list" id="customer-reviews">
+        <?= /* @noEscape */ $toolbar() ?>
+        <ol class="smcr-items smcr-tl" data-smcr-items>
+            <?php foreach ($items as $review): ?>
+                <?php $low = $review->getData('smc_rating') !== null && (float)$review->getData('smc_rating') < 3; ?>
+                <li class="smcr-item smcr-ev<?= $low ? ' smcr-low' : '' ?>"<?= /* @noEscape */ $itemAttr($review) ?>>
+                    <?= /* @noEscape */ $date($review, \IntlDateFormatter::LONG, 'smcr-when') ?>
+                    <div class="smcr-hd"><?= /* @noEscape */ $stars($review) . $title($review) ?></div>
+                    <?= /* @noEscape */ $text($review) ?>
+                    <div class="smcr-by"><?= /* @noEscape */ $who($review, 'b') . $badge($review) ?></div>
+                    <?= /* @noEscape */ $photos($review) ?>
+                    <?= /* @noEscape */ $votes($review) . $reply($review) ?>
+                </li>
+            <?php endforeach; ?>
+        </ol>
+        <?= /* @noEscape */ $more() ?>
+    </div>
+<?php endif; ?>

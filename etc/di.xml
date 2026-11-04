@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_Reviews – Dependency injection.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-reviews
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="smcstylus_reviews_verify" xsi:type="object">SMCstylus\Reviews\Console\VerifyCommand</item>
+                <item name="smcstylus_reviews_requests" xsi:type="object">SMCstylus\Reviews\Console\RequestsCommand</item>
+                <item name="smcstylus_reviews_photos_clean" xsi:type="object">SMCstylus\Reviews\Console\PhotosCleanCommand</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- bin/magento builds every command: the heavy classes only when the command runs -->
+    <type name="SMCstylus\Reviews\Console\RequestsCommand">
+        <arguments>
+            <argument name="requests" xsi:type="object">SMCstylus\Reviews\Model\Requests\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="SMCstylus\Reviews\Console\PhotosCleanCommand">
+        <arguments>
+            <argument name="photos" xsi:type="object">SMCstylus\Reviews\Model\Photos\Proxy</argument>
+        </arguments>
+    </type>
+</config>
