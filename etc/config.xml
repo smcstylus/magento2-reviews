@@ -38,7 +38,7 @@
                 <enabled>0</enabled>
                 <max_count>4</max_count>
                 <max_size>5</max_size>
-                <types>jpg,png,webp</types>
+                <types>jpg,png</types>
             </photos>
             <votes>
                 <enabled>1</enabled>

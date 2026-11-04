@@ -45,7 +45,7 @@ When it is off for a store view, the theme's own Reviews tab comes back unchange
 ## Requirements
 
 - Magento Open Source / Adobe Commerce 2.4.6 or later (tested up to 2.4.6-p15)
-- PHP 8.1 – 8.4 (tested on 8.1) with GD (JPEG; WebP uploads only where GD has WebP)
+- PHP 8.1 – 8.4 (tested on 8.1) with GD (JPEG and PNG)
 - [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.14.0 or later
 - Magento cron running (review request email)
 
@@ -181,7 +181,7 @@ Google sees one product. Shop replies are never sent as reviews.
 | General | Enabled (No), Theme (1), Reviews per Page (10), Default Sort (Newest), Show the Sort Control (Yes), Show the Summary (Yes), Hide the Form until "Write a review" (Yes), Form Position (above the list), link to Magento's guest reviews setting |
 | Shop Reply | Enabled (Yes), Reply Label ("Reply from {{store name}}"), Email the Author when Answered (No), Email Template, Email Sender |
 | Verified Buyer | Enabled (Yes), Order Statuses that Count as Bought (Complete; global) |
-| Customer Photos | Enabled (No), Maximum Photos per Review (4), Maximum Size per Photo (5 MB), Allowed Types (JPG, PNG, WebP) |
+| Customer Photos | Enabled (No), Maximum Photos per Review (4), Maximum Size per Photo (5 MB), Allowed Types (JPG, PNG) |
 | Helpful Votes | Enabled (Yes) |
 | Rich Results (JSON-LD) | Enabled (Yes), Output (own JSON-LD script) |
 | Review Request Email | Enabled (No), Days after the Order Reached the Statuses (7), Order Statuses (Complete; global), Email Template, Email Sender, Only Customers who Did Not Review the Product Yet (Yes), Start Date (global) |

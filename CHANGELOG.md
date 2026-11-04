@@ -4,6 +4,12 @@ All notable changes to this module are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.1] - 2026-11-04
+
+### Changed
+
+- Customer photos: JPG and PNG only (WebP is no longer offered). An upload is checked like the other SMCstylus uploads: the file name extension, the first bytes of the file, its content type and the decoded image must all agree, so a file renamed to .jpg or a JPEG named .png is refused.
+
 ## [1.0.0] - 2026-11-04
 
 First public release, under the MIT licence. Needs SMCstylus Main Core 1.14.0 or later.

@@ -164,7 +164,7 @@ class Config
     }
 
     /**
-     * Allowed photo types (jpg, png, webp) that the server can also read: WebP only where GD has it.
+     * Allowed photo types (jpg, png) that the server can also read.
      *
      * @return string[]
      */

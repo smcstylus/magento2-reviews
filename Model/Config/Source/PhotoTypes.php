@@ -1,7 +1,7 @@
 <?php
 /**
- * SMCstylus_Reviews – Photo types a customer may upload. A type is accepted only when PHP's GD can read it, since
- * every upload is re-encoded (WebP needs GD built with WebP).
+ * SMCstylus_Reviews – Photo types a customer may upload: JPG and PNG only, and only when PHP's GD can read them,
+ * since every upload is re-encoded. Checked like the other SMCstylus uploads: extension, first bytes, content type.
  *
  * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
  * @copyright Copyright (c) 2026 Mihai Calin Simion
@@ -17,7 +17,13 @@ use Magento\Framework\Data\OptionSourceInterface;
 class PhotoTypes implements OptionSourceInterface
 {
     /** type => MIME */
-    public const MIME = ['jpg' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp'];
+    public const MIME = ['jpg' => 'image/jpeg', 'png' => 'image/png'];
+
+    /** First bytes of each type (as the other SMCstylus upload checks) */
+    public const MAGIC = ['jpg' => '/^\xFF\xD8\xFF/', 'png' => '/^\x89PNG\r\n\x1A\n/'];
+
+    /** File name extensions accepted for each type */
+    public const EXTENSIONS = ['jpg' => ['jpg', 'jpeg'], 'png' => ['png']];
 
     /**
      * Types GD can decode on this server.
@@ -34,9 +40,6 @@ class PhotoTypes implements OptionSourceInterface
         if (!empty($gd['PNG Support'])) {
             $out[] = 'png';
         }
-        if (!empty($gd['WebP Support']) && function_exists('imagecreatefromwebp')) {
-            $out[] = 'webp';
-        }
 
         return $out;
     }
@@ -45,7 +48,7 @@ class PhotoTypes implements OptionSourceInterface
     {
         $supported = self::supported();
         $out = [];
-        foreach (['jpg' => 'JPG', 'png' => 'PNG', 'webp' => 'WebP'] as $value => $label) {
+        foreach (['jpg' => 'JPG', 'png' => 'PNG'] as $value => $label) {
             $out[] = ['value' => $value, 'label' => in_array($value, $supported, true) ? $label : (string)__('%1 (not supported by this server)', $label)];
         }
 

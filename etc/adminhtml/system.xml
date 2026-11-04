@@ -119,7 +119,7 @@
                 <field id="types" translate="label" type="multiselect" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
                     <label>Allowed Types</label>
                     <source_model>SMCstylus\Reviews\Model\Config\Source\PhotoTypes</source_model>
-                    <comment>A type the server cannot read (WebP needs PHP GD with WebP) is never accepted.</comment>
+                    <comment>A type the server cannot read is never accepted.</comment>
                 </field>
             </group>
             <group id="votes" translate="label comment" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">

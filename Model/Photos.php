@@ -56,14 +56,15 @@ class Photos
         // raw $_FILES shape: ['tmp_name' => [...], 'size' => [...], ...]
         if (isset($upload['tmp_name'])) {
             $upload = is_array($upload['tmp_name'])
-                ? array_map(null, $upload['tmp_name'], (array)($upload['size'] ?? []), (array)($upload['error'] ?? []))
-                : [[$upload['tmp_name'], $upload['size'] ?? 0, $upload['error'] ?? UPLOAD_ERR_NO_FILE]];
-            $upload = array_map(fn($f) => ['tmp_name' => $f[0], 'size' => $f[1], 'error' => $f[2]], $upload);
+                ? array_map(null, $upload['tmp_name'], (array)($upload['size'] ?? []), (array)($upload['error'] ?? []), (array)($upload['name'] ?? []))
+                : [[$upload['tmp_name'], $upload['size'] ?? 0, $upload['error'] ?? UPLOAD_ERR_NO_FILE, $upload['name'] ?? '']];
+            $upload = array_map(fn($f) => ['tmp_name' => $f[0], 'size' => $f[1], 'error' => $f[2], 'name' => $f[3]], $upload);
         }
         $out = [];
         foreach ($upload as $f) {
             if (is_array($f) && (int)($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-                $out[] = ['tmp_name' => (string)($f['tmp_name'] ?? ''), 'size' => (int)($f['size'] ?? 0), 'error' => (int)($f['error'] ?? 0)];
+                $out[] = ['tmp_name' => (string)($f['tmp_name'] ?? ''), 'size' => (int)($f['size'] ?? 0), 'error' => (int)($f['error'] ?? 0),
+                    'name' => is_string($f['name'] ?? null) ? $f['name'] : ''];
             }
         }
 
@@ -75,7 +76,7 @@ class Photos
      *
      * @return array{0: string, 1: int, 2: int}|string
      */
-    public function check(string $path, int $size, int $error, int $storeId): array|string
+    public function check(string $path, int $size, int $error, int $storeId, string $name = ''): array|string
     {
         $types = $this->config->photoTypes($storeId);
         $allowed = implode(', ', array_map('strtoupper', $types));
@@ -85,10 +86,15 @@ class Photos
         if ($error !== UPLOAD_ERR_OK || $size <= 0 || !is_file($path)) {
             return (string)__('the upload failed');
         }
+        // the name's extension, the first bytes, the content type (finfo) and the decoded image must all agree
         $mime = (string)(new \finfo(FILEINFO_MIME_TYPE))->file($path);
         $type = array_search($mime, PhotoTypes::MIME, true);
         $info = @getimagesize($path);
-        if ($type === false || !in_array($type, $types, true) || !$info || ($info['mime'] ?? '') !== $mime) {
+        $head = (string)@file_get_contents($path, false, null, 0, 16);
+        $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        if ($type === false || !in_array($type, $types, true) || !$info || ($info['mime'] ?? '') !== $mime
+            || !preg_match(PhotoTypes::MAGIC[$type], $head)
+            || ($name !== '' && !in_array($ext, PhotoTypes::EXTENSIONS[$type], true))) {
             return (string)__('it is not a photo of an allowed type (%1)', $allowed);
         }
         [$w, $h] = $info;
@@ -116,7 +122,7 @@ class Photos
                 $rejected[$i + 1] = (string)__('%1 photos at most', $max);
                 continue;
             }
-            $checked = $this->check($f['tmp_name'], $f['size'], $f['error'], $storeId);
+            $checked = $this->check($f['tmp_name'], $f['size'], $f['error'], $storeId, (string)($f['name'] ?? ''));
             if (is_string($checked)) {
                 $rejected[$i + 1] = $checked;
                 continue;
@@ -145,7 +151,6 @@ class Photos
         $src = match ($type) {
             'jpg' => @imagecreatefromjpeg($path),
             'png' => @imagecreatefrompng($path),
-            'webp' => function_exists('imagecreatefromwebp') ? @imagecreatefromwebp($path) : false,
             default => false,
         };
         if (!$src) {
