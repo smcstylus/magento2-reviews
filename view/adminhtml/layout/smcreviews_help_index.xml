@@ -13,6 +13,7 @@
       layout="admin-1column"
       xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <update handle="smc_admin_page"/>
+    <update handle="smcreviews_nav"/>
     <body>
         <referenceContainer name="content">
             <block class="SMCstylus\Reviews\Block\Adminhtml\Help\Index" name="smcstylus_reviews_help" template="SMCstylus_MainCore::help.phtml"/>

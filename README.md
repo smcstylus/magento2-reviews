@@ -46,7 +46,7 @@ When it is off for a store view, the theme's own Reviews tab comes back unchange
 
 - Magento Open Source / Adobe Commerce 2.4.6 or later (tested up to 2.4.6-p15)
 - PHP 8.1 – 8.4 (tested on 8.1) with GD (JPEG and PNG)
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.14.0 or later
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.30.5 or later
 - Magento cron running (review request email)
 
 ## Install

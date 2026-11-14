@@ -17,7 +17,7 @@
         <add id="SMCstylus_Reviews::requests" title="Review Emails" module="SMCstylus_Reviews"
              parent="SMCstylus_Reviews::section" action="smcreviews/requests/index" sortOrder="381"
              resource="SMCstylus_Reviews::requests"/>
-        <add id="SMCstylus_Reviews::config" title="Configuration" module="SMCstylus_Reviews"
+        <add id="SMCstylus_Reviews::config" title="Settings" module="SMCstylus_Reviews"
              parent="SMCstylus_Reviews::section" action="adminhtml/system_config/edit/section/smc_reviews"
              sortOrder="382" resource="SMCstylus_Reviews::config"/>
         <add id="SMCstylus_Reviews::help" title="Help" module="SMCstylus_Reviews"
