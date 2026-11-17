@@ -4,6 +4,13 @@ All notable changes to this module are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.2.0] - 2026-11-17
+
+### Added
+
+- Settings > Storefront URLs > My Reviews Page: the address of the customer's reviews page for each store view, in its language (default `my-reviews`). The native `/review/customer/` keeps working.
+- Requires SMCstylus_MainCore 1.31.0 or later (localized module pages).
+
 ## [1.1.0] - 2026-11-14
 
 ### Added

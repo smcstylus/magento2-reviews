@@ -46,7 +46,7 @@ When it is off for a store view, the theme's own Reviews tab comes back unchange
 
 - Magento Open Source / Adobe Commerce 2.4.6 or later (tested up to 2.4.6-p15)
 - PHP 8.1 – 8.4 (tested on 8.1) with GD (JPEG and PNG)
-- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.30.5 or later
+- [SMCstylus_MainCore](https://github.com/smcstylus/magento2-main-core) 1.31.0 or later
 - Magento cron running (review request email)
 
 ## Install
@@ -184,6 +184,7 @@ Google sees one product. Shop replies are never sent as reviews.
 | Customer Photos | Enabled (No), Maximum Photos per Review (4), Maximum Size per Photo (5 MB), Allowed Types (JPG, PNG) |
 | Helpful Votes | Enabled (Yes) |
 | Rich Results (JSON-LD) | Enabled (Yes), Output (own JSON-LD script) |
+| Storefront URLs | My Reviews Page (`my-reviews`): the address of the customer's reviews page, in each store view's language (e.g. `/recenziile-mele`); the native `/review/customer/` keeps working |
 | Review Request Email | Enabled (No), Days after the Order Reached the Statuses (7), Order Statuses (Complete; global), Email Template, Email Sender, Only Customers who Did Not Review the Product Yet (Yes), Start Date (global) |
 
 <a href="media/readme/settings-request.png"><img src="media/readme/settings-request.png" alt="The Review Request Email settings: Enabled, Days, Order Statuses, Email Template, Email Sender, Only Customers who Did Not Review the Product Yet, Start Date" width="900"></a>

@@ -30,4 +30,17 @@
             <argument name="photos" xsi:type="object">SMCstylus\Reviews\Model\Photos\Proxy</argument>
         </arguments>
     </type>
+
+    <!-- The address of the page in each store view's language: the setting holds the URL key (SMCstylus_MainCore localized pages) -->
+    <type name="SMCstylus\MainCore\Model\Url\LocalizedPages">
+        <arguments>
+            <argument name="pages" xsi:type="array">
+                <item name="reviews_my_reviews" xsi:type="array">
+                    <item name="config" xsi:type="string">smc_reviews/urls/my_reviews</item>
+                    <item name="default" xsi:type="string">my-reviews</item>
+                    <item name="route" xsi:type="string">review/customer/index</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
 </config>

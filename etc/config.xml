@@ -55,6 +55,9 @@
                 <sender>general</sender>
                 <only_not_reviewed>1</only_not_reviewed>
             </request>
+            <urls>
+                <my_reviews>my-reviews</my_reviews>
+            </urls>
         </smc_reviews>
     </default>
 </config>

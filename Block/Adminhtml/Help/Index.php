@@ -193,6 +193,14 @@ class Index extends AbstractHelp
                     ['type' => 'code', 'text' => '.smcr { --smcr-star: #f5a623; --smcr-accent: #8c6a4f; --smcr-ok: #2e7d32; }'],
                 ],
             ],
+            [
+                'id' => 'urls',
+                'title' => (string)__('13. Address of the My Reviews page'),
+                'blocks' => [
+                    ['type' => 'p', 'text' => (string)__('The My Reviews page is part of the customer account. Its address is a setting for each store view (Storefront URLs > My Reviews Page): write the word in that store\'s language, and the links in the shop and in emails use it as /<key>.')],
+                    ['type' => 'note', 'text' => (string)__('A key that is empty, or not made of lowercase letters, digits and hyphens, falls back to `my-reviews`. The native address `/review/customer/` keeps working. A single review keeps its native address.')],
+                ],
+            ],
         ];
     }
 }
